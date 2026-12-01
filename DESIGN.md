@@ -30,5 +30,5 @@ Film: support YouTube and Vimeo with local poster and click-to-load external pla
 About: biography and approved contact links.
 
 ## Live design iteration
-- Software project listings are unframed editorial blocks, without terminal title bars, card borders or individual dark window surfaces. Reserve the terminal frame for the hero ASCII artwork.
-- Temporary hero study selector compares original torus, perspective terrain, flowing signal ribbons and interference ripples; final effect pending owner review. Retain adaptive rendering and reduced-motion controls.
+- Software project listings are unframed editorial blocks, without terminal title bars, card borders or individual dark window surfaces. Reserve a single terminal frame for the entire homepage hero, including text, software CTA and ASCII artwork. No nested window around the artwork.
+- Owner prefers Signal and Interference. Retain those two studies, default to Signal, and preserve saved selections for either. Final choice pending review. Retain adaptive rendering and reduced-motion controls.

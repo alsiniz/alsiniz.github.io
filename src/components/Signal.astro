@@ -1,12 +1,21 @@
-<figure class="signal" aria-label="Procedural ASCII artwork">
-<div class="panelbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/visuals/signal</span><span>01</span></div>
-<div class="signalstage" data-signal>
+<section class="hero terminal-hero" aria-labelledby="hero-heading">
+<div class="panelbar terminal-title"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="terminal-path">alsiniz@portfolio:~</span><span aria-hidden="true">01</span></div>
+<div class="terminal-content">
+<slot/>
+<div class="signalstage" data-signal aria-hidden="true">
 <pre class="still" aria-hidden="true">{
 Array.from({length:21},(_,y)=>Array.from({length:47},(_,x)=>{
- const r=Math.hypot((x-23)/1.9,y-10);return Math.abs(r-7)<3?' .:-=+*#%@'[Math.min(9,Math.floor((1-Math.abs(r-7)/3)*9))]:' ';
+ const u=(x-23)/23,v=(y-10)/10;
+ let light=0;
+ for(let k=0;k<3;k++){
+  const center=.35*Math.sin(u*4.5+k*2.094)+.19*Math.sin(u*8.3-k*1.2564)+.17*(k-1);
+  light=Math.max(light,1-Math.abs(v-center)/.16);
+ }
+ return light>.08?' .:-=+*#%@'[Math.max(1,Math.min(9,Math.floor(light*9)))]:' ';
 }).join('')).join('\n')
 }</pre>
 <canvas aria-hidden="true" hidden></canvas>
 </div>
-<figcaption class="panelbar"><label class="signal-controls" hidden><span class="green">ASCII / STUDY</span><select data-effect aria-label="ASCII animation study"><option value="torus">00 / Original</option><option value="terrain">01 / Terrain</option><option value="signal">02 / Signal</option><option value="interference">03 / Interference</option></select></label><span data-signal-status>STATIC</span></figcaption>
-</figure>
+</div>
+<div class="panelbar terminal-status"><label class="signal-controls" hidden><span class="green">ASCII / STUDY</span><select data-effect aria-label="ASCII animation study"><option value="signal">Signal</option><option value="interference">Interference</option></select></label><span data-signal-status>STATIC</span></div>
+</section>
