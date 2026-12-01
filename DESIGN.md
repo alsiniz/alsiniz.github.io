@@ -24,7 +24,7 @@ Gruvbox Dark only for UI and procedural graphics. No gradients, including SVG gr
 Canvas 2D cached Hack glyph atlas as baseline; WebGL optional, never required. Discrete palette shading. Max 30 FPS, one active animation at a time, adaptive grid and FPS, cap backing resolution, pause when hidden/offscreen, respect reduced motion and persistent visitor toggle. Provide static fallback and usable content without JS. Target renderer under 20 KB compressed and typical modern-device frame work under 3 ms; measure rather than claim. Avoid heavy graphics frameworks.
 
 ## Content
-Software: product showcases (Lysnav, InputEtch, Chromapact), screenshots, verified platform information, releases and external store/download links. Do not expose private source or imply unreleased products are available.
+Software: product showcases (Lysnav, Input Etch, Chromapact), screenshots, verified platform information, releases and external store/download links. Do not expose private source or imply unreleased products are available.
 Photography: curated collections, responsive image variants, native lazy loading, aspect ratios, accessible lightbox, preserve photographic colors.
 Film: support YouTube and Vimeo with local poster and click-to-load external player; no video masters hosted here.
 About: biography and approved contact links.
@@ -37,6 +37,6 @@ About: biography and approved contact links.
 
 - Arabic lettering is an optional glyph-set study alongside the current ASCII symbols. Use embedded isolated Noto Kufi Arabic outlines as Canvas Path2D artwork, not Unicode font rendering. Retain Latin as default; unsupported animation environments use the static fallback. No additional font downloads. Revision footer uses equal side tracks with a centred revision (separate centred row on narrow screens), independent of the motion toggle.
 
-- Software listings inherit the global #282828 background; no separate surface, additional padding or overridden text colours. Restore the original editorial grid. Add a 1px #ebdbb2 non-scaling SVG outline around the #282828 backgrounds of Lysnav and Chromapact only. InputEtch retains its mauve background and no outline. App repository assets remain unchanged.
+- Software listings inherit the global #282828 background; no separate surface, additional padding or overridden text colours. Restore the original editorial grid. All three software logos have a 1px #ebdbb2 non-scaling SVG outline around their original backgrounds. Input Etch retains its mauve background and is displayed with a space between the words. App repository assets remain unchanged.
 
-- Chromapact uses a website-specific SVG with the same rounded-square background geometry as Lysnav and InputEtch (64-unit canvas, 1-unit inset, 62-unit square, 15-unit radius). Background #282828 and original four-colour mark preserved. All website references share the same asset.
+- Chromapact uses a website-specific SVG with the same rounded-square background geometry as Lysnav and Input Etch (64-unit canvas, 1-unit inset, 62-unit square, 15-unit radius). Background #282828 and original four-colour mark preserved. All website references share the same asset.
