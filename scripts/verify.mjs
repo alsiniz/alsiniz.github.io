@@ -32,6 +32,7 @@ for(const name of ['lysnav','inputetch','chromapact']){
  }
 }
 for(const html of [home,software]){
+ assert.match(html,/<div class="projects software-surface">/);
  assert.doesNotMatch(html,/<div class="projectmark/);
  assert.match(html,/class="build-revision">rev: /);
 }

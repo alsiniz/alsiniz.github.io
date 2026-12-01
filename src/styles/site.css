@@ -17,3 +17,10 @@
 .footer-build #motion-toggle{grid-area:motion;justify-self:end;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:center}
 .terminal-status{flex-wrap:wrap}.terminal-controls{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;min-width:0}.terminal-controls label{min-width:0}.terminal-controls label[hidden]{display:none}
 @media(max-width:540px){.footer-build{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"revision revision" "label motion";min-height:64px}.footer-build #motion-toggle{min-height:32px}.terminal-controls{gap:5px 10px}}
+
+/* One editorial surface shared by every software listing; original logos remain untouched. */
+.software-surface{background:var(--border);padding:clamp(18px,3vw,36px)}
+.software-surface .meta{color:#d5c4a1}
+.software-surface .projectlinks{color:var(--fg)}
+.software-surface .projectlinks a:hover{color:#fbf1c7}
+@media(max-width:620px){.software-surface{gap:0}.software-surface .project+.project{border-top:1px solid var(--line);padding-top:16px}}
