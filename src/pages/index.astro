@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Signal from '../components/Signal.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+---
+<Base>
+<section class="hero">
+<div class="hero-copy"><p class="prompt"><span>~ $</span> whoami</p><h1>Making things<span class="mauve">.</span><br/><span class="green">Seeing things.</span></h1><p class="intro">Independent developer, photographer and filmmaker.</p><a class="button blue" href="/software/">Explore software ↗</a></div>
+<Signal/>
+</section>
+<div class="indexlinks">
+<a class="indexlink primary blue" href="/software/"><span>01 / ./projects</span><strong>Code ↗</strong></a>
+<a class="indexlink green" href="/photography/"><span>02 / ./collections</span><strong>Photography ↗</strong></a>
+<a class="indexlink mauve" href="/film/"><span>03 / ./showreel</span><strong>Film ↗</strong></a>
+</div>
+<section class="work" aria-labelledby="code-heading"><div class="sectionhead blue"><h2 id="code-heading">01 / Software</h2><a href="/software/">All projects ↗</a></div><ProjectCards/></section>
+<div class="secondarywork">
+<section class="work"><div class="sectionhead green"><h2>02 / Photography</h2></div><a class="media-placeholder photo" href="/photography/"><span class="motif" aria-hidden="true">[ : : : ]</span><strong>Curated collections ↗</strong><small>Photography archive in preparation.</small></a></section>
+<section class="work"><div class="sectionhead mauve"><h2>03 / Film</h2></div><a class="media-placeholder film" href="/film/"><span class="motif" aria-hidden="true">[ ▶ ]</span><strong>Showreel ↗</strong><small>Film archive in preparation.</small></a></section>
+</div>
+</Base>

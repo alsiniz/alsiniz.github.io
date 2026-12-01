@@ -1,0 +1,19 @@
+{
+  "name": "alsiniz-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/fonts.mjs && astro dev",
+    "build": "node scripts/fonts.mjs && astro build",
+    "preview": "astro preview",
+    "test": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.6",
+    "hack-font": "3.3.0"
+  }
+}

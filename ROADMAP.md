@@ -1,11 +1,11 @@
 # Roadmap
 
-- [x] M0: Approve Demoscene Editorial direction, software-first order, combined branding, curated photography collections, both video providers, strict Gruvbox and Hack.
-- [ ] M1: Astro foundation, self-hosted Hack assets, responsive homepage and navigation, reusable design tokens, adaptive ASCII renderer, basic route scaffolds and CI. Foundation documentation started.
-- [ ] M2: Photography collections, Sharp processing pipeline, responsive WebP variants, metadata sanitization, lightbox and collection pages.
-- [ ] M3: Film reel and project pages, YouTube/Vimeo click-to-load embeds.
-- [ ] M4: Software showcases with real branding, screenshots and verified distribution links.
-- [ ] M5: QA: mobile and older hardware performance, accessibility, browser compatibility, SEO, deployment size and media budget.
-- [ ] M6: GitHub Pages Actions production deployment, custom domain/HTTPS verification and final documentation.
+- [x] M0: Demoscene Editorial, software-first, combined branding, curated collections, both video providers, strict Gruvbox and Hack.
+- [ ] M1: Astro foundation, local font delivery, responsive homepage and navigation, adaptive ASCII renderer, route scaffolds and CI implemented on m1-foundation; build, lockfile, browser QA and deployment pending validation.
+- [ ] M2: Photography collections and image pipeline.
+- [ ] M3: Film reel and YouTube/Vimeo click-to-load playback.
+- [ ] M4: Software showcases, real assets and verified links.
+- [ ] M5: Accessibility, low-end hardware and browser QA, SEO, performance.
+- [ ] M6: Launch, remove noindex and development indicator, verify HTTPS.
 
-Repository created, initial main contains README, Node gitignore and CNAME (alsiniz.com). Owner reports registrar DNS updated and verification pending. Do not change production deployment until build checks pass. Real media, biography/contact information, and approved launch copy pending. No release or performance claims until verified.
+Owner approved direct live previews on alsiniz.com: validate on development branch/PR, then merge passing changes to main and publish via Actions for feedback. Public preview is not private. DNS/CNAME unchanged. Real media and biography details pending. Initial dependencies pinned; commit generated lockfile after first successful install. No measured performance claims yet.
