@@ -4,11 +4,11 @@
 <slot/>
 <div class="signalstage" data-signal aria-hidden="true">
 <pre class="still" aria-hidden="true">{
-Array.from({length:21},(_,y)=>Array.from({length:47},(_,x)=>{
- const u=(x-23)/23,v=(y-10)/10;
+Array.from({length:39},(_,y)=>Array.from({length:150},(_,x)=>{
+ const u=(x-74.5)/74.5,v=(y-19)/19;
  let light=0;
  for(let k=0;k<3;k++){
-  const center=.35*Math.sin(u*4.5+k*2.094)+.19*Math.sin(u*8.3-k*1.2564)+.17*(k-1);
+  const center=.56*Math.sin(u*6.2+k*2.094)+.19*Math.sin(u*11.5-k*1.2564)+.17*(k-1);
   light=Math.max(light,1-Math.abs(v-center)/.16);
  }
  return light>.08?' .:-=+*#%@'[Math.max(1,Math.min(9,Math.floor(light*9)))]:' ';

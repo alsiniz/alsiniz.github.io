@@ -36,17 +36,16 @@ export function initMotion(){
  function draw(){
   if(!atlas||!cols||!rows)return;
   const w=canvas.width,h=canvas.height,dx=w/cols,dy=h/rows,scale=Math.min(w,h)*.43;
+   const centers=effect==='signal'?Array.from({length:cols},(_,x)=>{const xx=((x+.5)/cols-.5)*2;return [0,1,2].map(k=>{const phase=t*.72+k*2.094;return {center:.56*Math.sin(xx*6.2+phase)+.19*Math.sin(xx*11.5-phase*.6)+.17*(k-1),width:.16+.04*Math.cos(xx*3+phase)}})}):null;
    ctx!.fillStyle='#1d2021';ctx!.fillRect(0,0,w,h);
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
    const X=((x+.5)*dx-w/2)/scale,Y=((y+.5)*dy-h/2)/scale;
    let l=0,c=0;
    if(effect==='signal'){
     // Three independent ribbons, with a gap between their bright contours.
-    const xx=((x+.5)/cols-.5)*2,yy=((y+.5)/rows-.5)*2;
+    const yy=((y+.5)/rows-.5)*2;
     for(let k=0;k<3;k++){
-     const phase=t*.72+k*2.094;
-     const center=.35*Math.sin(xx*4.5+phase)+.19*Math.sin(xx*8.3-phase*.6)+.17*(k-1);
-     const width=.14+.04*Math.cos(xx*3+phase);
+     const {center,width}=centers![x][k];
      const d=Math.abs(yy-center);
      if(d>width)continue;
      const v=1-d/width;

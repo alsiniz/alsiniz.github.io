@@ -32,3 +32,5 @@ About: biography and approved contact links.
 ## Live design iteration
 - Software project listings are unframed editorial blocks, without terminal title bars, card borders or individual dark window surfaces. Reserve a single terminal frame for the entire homepage hero, including text, software CTA and ASCII artwork. No nested window around the artwork.
 - Owner prefers Signal and Interference. Retain those two studies, default to Signal, and preserve saved selections for either. Final choice pending review. Retain adaptive rendering and reduced-motion controls.
+
+- Full-bleed ASCII canvas spans the entire terminal content area, behind the real HTML hero copy. Protect each text line using solid #1d2021 inline backing (cloned across wraps), not a separate card, gradient, opacity overlay or dedicated art column. Keep the action button opaque. Retain Signal and Interference, adaptive FPS and the existing cell/DPR caps. Mobile uses the same layered composition.
