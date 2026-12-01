@@ -28,12 +28,14 @@ for(const name of ['lysnav','inputetch','chromapact']){
  assert.match(svg,/^<svg\b/);
  for(const html of [home,software]){
   const images=[...html.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]);
-  const url=path+(name==='chromapact'?'?v=3':name==='lysnav'?'?v=2':'');
+  const url=path+(name==='chromapact'?'?v=3':'?v=2');
   assert.ok(images.some(img=>img.includes('class="projectmark"')&&img.includes('src="'+url+'"')), 'Missing project logo '+url);
  }
 }
 for(const html of [home,software]){
  assert.match(html,/<div class="projects">/);
+ assert.match(html,/>Input Etch</);
+ assert.doesNotMatch(html,/>InputEtch</);
  assert.doesNotMatch(html,/software-surface/);
  assert.doesNotMatch(html,/<div class="projectmark/);
  assert.match(html,/class="build-revision">rev: /);
@@ -56,4 +58,6 @@ for(const name of ['lysnav','chromapact']){
  const svg=await readFile('dist/images/projects/'+name+'.svg','utf8');
  assert.match(svg,/<rect x="1" y="1" width="62" height="62" rx="15" fill="#282828" stroke="#ebdbb2" stroke-width="1" vector-effect="non-scaling-stroke"\/>/);
 }
+const inputEtch=await readFile('dist/images/projects/inputetch.svg','utf8');
+assert.match(inputEtch,/<rect x="1" y="1" width="62" height="62" rx="15" fill="#b16286" stroke="#ebdbb2" stroke-width="1" vector-effect="non-scaling-stroke"\/>/);
 for(const colour of ['#d3869b','#8ec07c','#83a598','#b8bb26'])assert.ok(chromapact.includes('fill="'+colour+'"'));

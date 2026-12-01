@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
   <title id="title">Input Etch · WASD</title>
   <desc id="desc">Four cream mechanical keycaps with dark outlines and legends on a mauve rounded square.</desc>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#b16286"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#b16286" stroke="#ebdbb2" stroke-width="1" vector-effect="non-scaling-stroke"/>
   <g id="wasd" transform="translate(11.31399317 16.38433661) scale(0.15836177)">
   <g id="key-W" transform="translate(118 -18.88)">
     <g stroke="#282828" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round" fill="#ebdbb2">
