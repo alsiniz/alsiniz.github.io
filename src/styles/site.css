@@ -9,3 +9,11 @@
 @media(max-width:850px){.terminal-content{padding:24px}.brand small{display:none}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.shell{width:calc(100% - 32px)}.masthead{padding:16px 0;gap:12px}nav{gap:8px 14px}nav a{font-size:.78rem}.hero{margin:22px 0 20px}.terminal-content{padding:24px 16px;min-height:360px}.hero h1{font-size:clamp(1.55rem,7.1vw,3rem)}.terminal-title,.terminal-status{padding:8px 10px}.indexlinks,.projects,.secondarywork{grid-template-columns:1fr}.indexlink{padding:12px}.work{margin-top:32px}.sectionhead{flex-wrap:wrap}.footer{margin-top:44px}.projectbody{padding:12px 0 20px}.project+.project{border-top:1px solid var(--border);padding-top:10px}.pageintro{padding:35px 0 24px}}
 
 .signal-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.signal-controls[hidden]{display:none}.signal-controls select{font:inherit;color:var(--fg);background:var(--hard);border:1px solid var(--line);padding:4px;max-width:100%}.signal-controls select:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+
+/* Equal side tracks keep the revision centred independent of button size or visibility. */
+.footer-build{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"label revision motion";align-items:center;gap:8px 12px;min-height:36px}
+.build-label{grid-area:label;justify-self:start}
+.build-revision{grid-area:revision;justify-self:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.footer-build #motion-toggle{grid-area:motion;justify-self:end;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.terminal-status{flex-wrap:wrap}.terminal-controls{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;min-width:0}.terminal-controls label{min-width:0}.terminal-controls label[hidden]{display:none}
+@media(max-width:540px){.footer-build{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"revision revision" "label motion";min-height:64px}.footer-build #motion-toggle{min-height:32px}.terminal-controls{gap:5px 10px}}

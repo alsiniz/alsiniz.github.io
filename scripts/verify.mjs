@@ -26,10 +26,17 @@ for(const name of ['lysnav','inputetch','chromapact']){
  const path='/images/projects/'+name+'.svg';
  const svg=await readFile('dist'+path,'utf8');
  assert.match(svg,/^<svg\b/);
- assert.ok(home.includes('src="'+path+'"'));
- assert.ok(software.includes('src="'+path+'"'));
+ for(const html of [home,software]){
+  const images=[...html.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]);
+  assert.ok(images.some(img=>img.includes('class="projectmark"')&&img.includes('src="'+path+'"')), 'Missing project logo '+path);
+ }
 }
-assert.doesNotMatch(home,/<div class="projectmark/);
+for(const html of [home,software]){
+ assert.doesNotMatch(html,/<div class="projectmark/);
+ assert.match(html,/class="build-revision">rev: /);
+}
+assert.match(home,/data-glyph-set/);
+assert.match(home,/<option value="arabic">Arabic/);
 assert.doesNotMatch(home,/<article class="project">\s*<div class="panelbar"/);
 async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+ent.name;if(ent.isDirectory())await scan(p);else if(/\.css$/.test(p)){const css=await readFile(p,'utf8');assert.doesNotMatch(css,/(?:linear|radial|conic)-gradient\(/i);}}}
 await scan('dist');
