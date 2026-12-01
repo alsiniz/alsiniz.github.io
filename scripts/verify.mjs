@@ -28,19 +28,20 @@ for(const name of ['lysnav','inputetch','chromapact']){
  assert.match(svg,/^<svg\b/);
  for(const html of [home,software]){
   const images=[...html.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]);
-  const url=path+(name==='chromapact'?'?v=2':'');
+  const url=path+(name==='chromapact'?'?v=3':name==='lysnav'?'?v=2':'');
   assert.ok(images.some(img=>img.includes('class="projectmark"')&&img.includes('src="'+url+'"')), 'Missing project logo '+url);
  }
 }
 for(const html of [home,software]){
- assert.match(html,/<div class="projects software-surface">/);
+ assert.match(html,/<div class="projects">/);
+ assert.doesNotMatch(html,/software-surface/);
  assert.doesNotMatch(html,/<div class="projectmark/);
  assert.match(html,/class="build-revision">rev: /);
 }
 assert.match(home,/data-glyph-set/);
 assert.match(home,/<option value="arabic">Arabic/);
 assert.doesNotMatch(home,/<article class="project">\s*<div class="panelbar"/);
-async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+ent.name;if(ent.isDirectory())await scan(p);else if(/\.css$/.test(p)){const css=await readFile(p,'utf8');assert.doesNotMatch(css,/(?:linear|radial|conic)-gradient\(/i);}}}
+async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+ent.name;if(ent.isDirectory())await scan(p);else if(/\.css$/.test(p)){const css=await readFile(p,'utf8');assert.doesNotMatch(css,/(?:linear|radial|conic)-gradient\(/i);assert.doesNotMatch(css,/software-surface/);}}}
 await scan('dist');
 console.log('Static routes, font headers, license, CNAME, software order and gradient policy verified.');
 
@@ -51,5 +52,8 @@ for(const name of ['lysnav','inputetch','chromapact']){
  assert.match(svg,/<rect x="1" y="1" width="62" height="62" rx="15"/);
 }
 const chromapact=await readFile('dist/images/projects/chromapact.svg','utf8');
-assert.match(chromapact,/<rect x="1" y="1" width="62" height="62" rx="15" fill="#282828"\/>/);
+for(const name of ['lysnav','chromapact']){
+ const svg=await readFile('dist/images/projects/'+name+'.svg','utf8');
+ assert.match(svg,/<rect x="1" y="1" width="62" height="62" rx="15" fill="#282828" stroke="#ebdbb2" stroke-width="1" vector-effect="non-scaling-stroke"\/>/);
+}
 for(const colour of ['#d3869b','#8ec07c','#83a598','#b8bb26'])assert.ok(chromapact.includes('fill="'+colour+'"'));
