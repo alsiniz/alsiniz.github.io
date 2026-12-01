@@ -1,0 +1,30 @@
+# Demoscene Editorial
+
+Status: approved direction, composition and copy subject to iteration.
+
+## Identity
+- Brand: alsiniz. with full personal name in About.
+- Software is section 01 and receives the primary homepage call to action, first navigation position and strongest project visibility. Photography is 02, Film is 03, About is 04.
+- Mix demoscene terminal personality with editorial structure and balanced retro-futurist decoration. No mandatory terminal commands, fake boot sequences, CRT flicker or Matrix rain.
+- Terminal-inspired panels, path labels, ASCII artwork, concentric geometry, checkerboards and halftones are optional motifs, not mandatory clutter.
+- Homepage and software lean technical; photography and film are restrained and media-led.
+
+## Typography
+Hack only: self-host official WOFF2 regular, bold, italic and bold italic with upstream license. Monospace fallback only on failure. Natural letter spacing; no aggressive tracking or simulated heavy weights. Wait for font readiness before measuring glyphs. SVG icons or ASCII marks rather than inconsistent emoji.
+
+## Palette
+Gruvbox Dark only for UI and procedural graphics. No gradients, including SVG gradients. Preserve original photographs, film stills and project screenshots in their original colors.
+- Background: #282828; hard background #1d2021; surface #3c3836; border #504945; additional neutral colors #665c54 #7c6f64 #928374 #a89984 #bdae93 #d5c4a1 #ebdbb2 #fbf1c7.
+- Bright accents: #fb4934 #fe8019 #fabd2f #b8bb26 #8ec07c #83a598 #d3869b.
+- Muted accents: #cc241d #d65d0e #d79921 #98971a #689d6a #458588 #b16286.
+- Software #83a598; Photography #b8bb26; Film #d3869b; About #fe8019.
+- Contrast must meet WCAG AA for functional text and controls. Do not rely on color alone.
+
+## Motion
+Canvas 2D cached Hack glyph atlas as baseline; WebGL optional, never required. Discrete palette shading. Max 30 FPS, one active animation at a time, adaptive grid and FPS, cap backing resolution, pause when hidden/offscreen, respect reduced motion and persistent visitor toggle. Provide static fallback and usable content without JS. Target renderer under 20 KB compressed and typical modern-device frame work under 3 ms; measure rather than claim. Avoid heavy graphics frameworks.
+
+## Content
+Software: product showcases (Lysnav, InputEtch, Chromapact), screenshots, verified platform information, releases and external store/download links. Do not expose private source or imply unreleased products are available.
+Photography: curated collections, responsive image variants, native lazy loading, aspect ratios, accessible lightbox, preserve photographic colors.
+Film: support YouTube and Vimeo with local poster and click-to-load external player; no video masters hosted here.
+About: biography and approved contact links.
