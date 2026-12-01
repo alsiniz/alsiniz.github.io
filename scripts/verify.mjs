@@ -22,6 +22,14 @@ assert.match(home,/<span class="ink">Making things/);
 assert.match(home,/<span class="ink green">Seeing things/);
 const software=await readFile('dist/software/index.html','utf8');
 assert.doesNotMatch(software,/class="panelbar"/);
+for(const name of ['lysnav','inputetch','chromapact']){
+ const path='/images/projects/'+name+'.svg';
+ const svg=await readFile('dist'+path,'utf8');
+ assert.match(svg,/^<svg\b/);
+ assert.ok(home.includes('src="'+path+'"'));
+ assert.ok(software.includes('src="'+path+'"'));
+}
+assert.doesNotMatch(home,/<div class="projectmark/);
 assert.doesNotMatch(home,/<article class="project">\s*<div class="panelbar"/);
 async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+ent.name;if(ent.isDirectory())await scan(p);else if(/\.css$/.test(p)){const css=await readFile(p,'utf8');assert.doesNotMatch(css,/(?:linear|radial|conic)-gradient\(/i);}}}
 await scan('dist');
