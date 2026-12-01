@@ -28,7 +28,8 @@ for(const name of ['lysnav','inputetch','chromapact']){
  assert.match(svg,/^<svg\b/);
  for(const html of [home,software]){
   const images=[...html.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]);
-  assert.ok(images.some(img=>img.includes('class="projectmark"')&&img.includes('src="'+path+'"')), 'Missing project logo '+path);
+  const url=path+(name==='chromapact'?'?v=2':'');
+  assert.ok(images.some(img=>img.includes('class="projectmark"')&&img.includes('src="'+url+'"')), 'Missing project logo '+url);
  }
 }
 for(const html of [home,software]){
@@ -42,3 +43,13 @@ assert.doesNotMatch(home,/<article class="project">\s*<div class="panelbar"/);
 async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+ent.name;if(ent.isDirectory())await scan(p);else if(/\.css$/.test(p)){const css=await readFile(p,'utf8');assert.doesNotMatch(css,/(?:linear|radial|conic)-gradient\(/i);}}}
 await scan('dist');
 console.log('Static routes, font headers, license, CNAME, software order and gradient policy verified.');
+
+// Chromapact's website variant must share the other icons' exact background geometry.
+for(const name of ['lysnav','inputetch','chromapact']){
+ const svg=await readFile('dist/images/projects/'+name+'.svg','utf8');
+ assert.match(svg,/viewBox="0 0 64 64"/);
+ assert.match(svg,/<rect x="1" y="1" width="62" height="62" rx="15"/);
+}
+const chromapact=await readFile('dist/images/projects/chromapact.svg','utf8');
+assert.match(chromapact,/<rect x="1" y="1" width="62" height="62" rx="15" fill="#282828"\/>/);
+for(const colour of ['#d3869b','#8ec07c','#83a598','#b8bb26'])assert.ok(chromapact.includes('fill="'+colour+'"'));
