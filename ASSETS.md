@@ -14,3 +14,6 @@ Original SVGs copied unchanged into `public/images/projects/` for local delivery
 - lysnav.svg: `alsiniz/lysnav-plasma` / `assets/lysnav-logo.svg` (blob `4de6683ebcc18769ac9709039adb9cc6e2758afe`).
 - inputetch.svg: `alsiniz/Input-Etch` / `assets/input-etch-logo.svg` (blob `4fd0f4a1023a22c3e5e49a775fb9132469d08f16`).
 - chromapact.svg: `alsiniz/chromapact` / `assets/branding/chromapact-icon.svg` (blob `52fcb2ee7fc3e5f2a3cdfa9ea7ff6da0e361016e`).
+
+## Arabic glyph study
+The nine isolated geometric Arabic letter outlines in `src/scripts/arabic-glyphs.ts` are derived from Noto Kufi Arabic Regular v2.102 (Copyright 2019 Google LLC, SIL Open Font License 1.1), normalised on a shared 100-unit canvas and sorted by filled area. They are graphical artwork, not a redistributed font file. Source: https://github.com/notofonts/arabic .
