@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
   <title>Chromapact · Colour Grid</title>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#282828"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#282828" stroke="#ebdbb2" stroke-width="1" vector-effect="non-scaling-stroke"/>
   <rect x="16" y="16" width="14.4" height="14.4" rx="4.266666667" fill="#d3869b"/>
   <rect x="33.6" y="16" width="14.4" height="14.4" rx="4.266666667" fill="#8ec07c"/>
   <rect x="16" y="33.6" width="14.4" height="14.4" rx="4.266666667" fill="#83a598"/>

@@ -10,8 +10,8 @@ Fonts: self-host official Hack WOFF2 under public/fonts/ with upstream licensing
 Creative assets remain all rights reserved unless the owner specifies otherwise. No blanket repository license.
 
 ## Project logos
-Project SVGs stored in `public/images/projects/` for local delivery. Lysnav and InputEtch are unchanged originals; Chromapact uses the owner-requested rounded website variant. No remote image requests. Chromapact's branding asset only is included, not private application source. The full-size mauve InputEtch logo is used rather than its taskbar micro-icon.
-- lysnav.svg: `alsiniz/lysnav-plasma` / `assets/lysnav-logo.svg` (blob `4de6683ebcc18769ac9709039adb9cc6e2758afe`).
+Project SVGs stored in `public/images/projects/` for local delivery. InputEtch is unchanged; Lysnav and Chromapact use website-specific SVGs with a 1px #ebdbb2 outline around the original dark background. No remote image requests. Chromapact's branding asset only is included, not private application source. The full-size mauve InputEtch logo is used rather than its taskbar micro-icon.
+- lysnav.svg: `alsiniz/lysnav-plasma` / `assets/lysnav-logo.svg` (source blob `4de6683ebcc18769ac9709039adb9cc6e2758afe`), with the website-specific outline.
 - inputetch.svg: `alsiniz/Input-Etch` / `assets/input-etch-logo.svg` (blob `4fd0f4a1023a22c3e5e49a775fb9132469d08f16`).
 - chromapact.svg: website-specific variant derived from `alsiniz/chromapact` / `assets/branding/chromapact-icon.svg` (source blob `52fcb2ee7fc3e5f2a3cdfa9ea7ff6da0e361016e`). Matches the 64-unit viewBox, 1-unit inset, 62-unit background and 15-unit corner radius of Lysnav and InputEtch. The original swatch geometry is uniformly scaled from the 72-unit viewport into 64 units, preserving colours and proportions. Use this canonical website asset for all Chromapact references; app-repository assets are unchanged.
 
