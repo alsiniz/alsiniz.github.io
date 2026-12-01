@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir,stat} from 'node:fs/promises';
+for(const route of ['','software/','photography/','film/','about/']){
+ const html=await readFile('dist/'+route+'index.html','utf8');
+ assert.match(html,/noindex,nofollow/);
+ assert.match(html,/alsiniz/);
+ assert.match(html,/href="\/software\//);
+}
+for(const font of ['regular','bold','italic','bolditalic']){
+ const file=await readFile('dist/fonts/hack-'+font+'.woff2');
+ assert.equal(file.subarray(0,4).toString(),'wOF2');
+}
+assert.ok((await stat('dist/fonts/LICENSE.md')).size>0);
+assert.equal((await readFile('dist/CNAME','utf8')).trim(),'alsiniz.com');
+const home=await readFile('dist/index.html','utf8');
+assert.ok(home.indexOf('01 / Software')<home.indexOf('02 / Photography'));
+async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+ent.name;if(ent.isDirectory())await scan(p);else if(/\.css$/.test(p)){const css=await readFile(p,'utf8');assert.doesNotMatch(css,/(?:linear|radial|conic)-gradient\(/i);}}}
+await scan('dist');
+console.log('Static routes, font headers, license, CNAME, software order and gradient policy verified.');
