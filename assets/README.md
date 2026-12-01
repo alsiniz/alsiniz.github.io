@@ -1,10 +1,12 @@
 # Asset intake
 
-Place approved web-safe assets in the relevant folder:
-- photography/<collection>/
-- film/
-- software/<project>/
-- branding/
-- personal/
+Upload only approved, public-safe media to the folders below. These are source intake folders; uploading here does not automatically publish a gallery.
 
-See ../ASSETS.md. Do not upload private information or original media masters. Asset folders are created as files are added.
+- [Photography](photography/) — one folder per collection, or use [inbox](photography/inbox/) for work not yet grouped.
+- [Film](film/) — poster images, stills and showreel/project links.
+- [Software](software/) — app screenshots, demos and additional branding.
+- [Branding](branding/) — personal website identity assets.
+- [Personal](personal/) — portraits and About-page media.
+
+See [ASSETS.md](../ASSETS.md) for detailed rules. Keep original masters and private data outside this public repository. Folder READMEs exist to keep the directories in Git.
+
