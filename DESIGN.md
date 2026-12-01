@@ -28,3 +28,7 @@ Software: product showcases (Lysnav, InputEtch, Chromapact), screenshots, verifi
 Photography: curated collections, responsive image variants, native lazy loading, aspect ratios, accessible lightbox, preserve photographic colors.
 Film: support YouTube and Vimeo with local poster and click-to-load external player; no video masters hosted here.
 About: biography and approved contact links.
+
+## Live design iteration
+- Software project listings are unframed editorial blocks, without terminal title bars, card borders or individual dark window surfaces. Reserve the terminal frame for the hero ASCII artwork.
+- Temporary hero study selector compares original torus, perspective terrain, flowing signal ribbons and interference ripples; final effect pending owner review. Retain adaptive rendering and reduced-motion controls.

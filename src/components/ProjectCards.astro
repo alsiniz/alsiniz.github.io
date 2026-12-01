@@ -3,6 +3,5 @@ import { projects } from '../data/projects';
 ---
 <div class="projects">{projects.map(p=>
 <article class="project">
-<div class="panelbar"><span>./projects/{p.name.toLowerCase()}</span><span aria-hidden="true">[ + ]</span></div>
 <div class="projectbody"><div class:list={['projectmark',p.color]} aria-hidden="true">{p.symbol}<span>.</span></div><p class="meta">{p.platform}</p><h3>{p.name}</h3><p>{p.description}</p><div class="projectlinks">{p.links.length?p.links.map(l=><a href={l.url}>{l.label} ↗</a>):<span class="meta">In development</span>}</div></div>
 </article>)}</div>

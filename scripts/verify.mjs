@@ -14,6 +14,10 @@ assert.ok((await stat('dist/fonts/LICENSE.md')).size>0);
 assert.equal((await readFile('dist/CNAME','utf8')).trim(),'alsiniz.com');
 const home=await readFile('dist/index.html','utf8');
 assert.ok(home.indexOf('01 / Software')<home.indexOf('02 / Photography'));
+for(const effect of ['terrain','signal','interference'])assert.match(home,new RegExp('value="'+effect+'"'));
+const software=await readFile('dist/software/index.html','utf8');
+assert.doesNotMatch(software,/class="panelbar"/);
+assert.doesNotMatch(home,/<article class="project">\s*<div class="panelbar"/);
 async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+ent.name;if(ent.isDirectory())await scan(p);else if(/\.css$/.test(p)){const css=await readFile(p,'utf8');assert.doesNotMatch(css,/(?:linear|radial|conic)-gradient\(/i);}}}
 await scan('dist');
 console.log('Static routes, font headers, license, CNAME, software order and gradient policy verified.');
