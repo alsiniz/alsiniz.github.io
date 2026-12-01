@@ -18,6 +18,8 @@ for(const effect of ['signal','interference'])assert.match(home,new RegExp('valu
 assert.match(home,/<section class="hero terminal-hero"/);
 assert.match(home,/<div class="terminal-content">[\s\S]*id="hero-heading"[\s\S]*data-signal[\s\S]*class="panelbar terminal-status"/);
 assert.doesNotMatch(home,/<option value="(?:torus|terrain)"/);
+assert.match(home,/<span class="ink">Making things/);
+assert.match(home,/<span class="ink green">Seeing things/);
 const software=await readFile('dist/software/index.html','utf8');
 assert.doesNotMatch(software,/class="panelbar"/);
 assert.doesNotMatch(home,/<article class="project">\s*<div class="panelbar"/);
