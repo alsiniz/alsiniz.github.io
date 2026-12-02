@@ -23,7 +23,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Restore photography derivatives
-        uses: actions/cache@v4
+        id: photo-cache
+        uses: actions/cache/restore@v4
         with:
           path: .cache/photography
           key: photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs') }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('assets/photography/**/*.jpg', 'assets/photography/**/*.jpeg', 'assets/photography/**/*.png', 'assets/photography/**/*.webp', 'assets/photography/**/*.avif') }}
@@ -31,6 +32,12 @@ jobs:
             photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs') }}-${{ hashFiles('package-lock.json') }}-
             photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs') }}-
       - run: npm run build
+      - name: Save photography derivatives
+        if: steps.photo-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/photography
+          key: ${{ steps.photo-cache.outputs.cache-primary-key }}
       - run: npm run check
       - run: npm test
       - run: npm run test:cache

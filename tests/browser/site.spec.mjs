@@ -39,7 +39,7 @@ test('all five effects and both glyph sets persist; reduced motion and pause wor
  await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('#motion-toggle')).toBeDisabled();
  await expect(status).toHaveText('STATIC');
 });
-test('keyboard-accessible navigation and WCAG A/AA automated audit',async({page,browserName},testInfo)=>{
+test('keyboard-accessible navigation and WCAG A/AA automated audit',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='chromium','Single representative engine for axe');
  await page.emulateMedia({reducedMotion:'reduce'});
  for(const route of ['/','/software/','/photography/35mm/']){
