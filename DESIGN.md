@@ -37,7 +37,7 @@ About: biography and approved contact links.
 
 - Arabic lettering is an optional glyph-set study alongside the current ASCII symbols. Use embedded isolated Noto Kufi Arabic Bold outlines as Canvas Path2D artwork, not Unicode font rendering. Retain Latin as default; unsupported animation environments use the static fallback. No additional font downloads. Revision footer uses equal side tracks with a centred revision (separate centred row on narrow screens), independent of the motion toggle.
 
-- Software listings inherit the global #282828 background; no separate surface, additional padding or overridden text colours. Restore the original editorial grid. All three software logos have a 1px #ebdbb2 non-scaling SVG outline around their original backgrounds. Input Etch retains its mauve background and is displayed with a space between the words. App repository assets remain unchanged.
+- Software listings inherit the global #282828 background; no separate surface, additional padding or overridden text colours. Restore the original editorial grid. Centre each app logo and platform line within its column on both listings; keep titles, descriptions and links left-aligned. All three software logos have a 1px #ebdbb2 non-scaling SVG outline around their original backgrounds. Input Etch retains its mauve background and is displayed with a space between the words. App repository assets remain unchanged.
 
 - Chromapact uses a website-specific SVG with the same rounded-square background geometry as Lysnav and Input Etch (64-unit canvas, 1-unit inset, 62-unit square, 15-unit radius). Background #282828 and original four-colour mark preserved. All website references share the same asset.
 
