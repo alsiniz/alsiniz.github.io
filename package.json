@@ -10,7 +10,11 @@
     "dev": "node scripts/fonts.mjs && node scripts/photography.mjs && astro dev",
     "build": "node scripts/fonts.mjs && node scripts/photography.mjs && astro build",
     "preview": "astro preview",
-    "test": "node scripts/verify.mjs"
+    "test": "node scripts/verify.mjs",
+    "check": "astro check",
+    "test:cache": "node --test tests/photo-cache.test.mjs",
+    "test:browser": "playwright test",
+    "test:performance": "lhci autorun"
   },
   "dependencies": {
     "astro": "7.4.6",

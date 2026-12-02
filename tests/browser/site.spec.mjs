@@ -1,0 +1,58 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+const routes=['/','/software/','/photography/','/photography/35mm/','/film/','/about/'];
+test('core pages render without horizontal overflow or runtime errors',async({page})=>{
+ const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ const failed=[];page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4321/')&&r.status()>=400)failed.push(r.url())});
+ for(const route of routes){
+  const response=await page.goto(route);expect(response.status()).toBe(200);
+  await expect(page.locator('main')).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ }
+ expect(errors).toEqual([]);expect(failed).toEqual([]);
+});
+test('viewer opens, changes photographs, closes and restores focus',async({page})=>{
+ await page.goto('/photography/35mm/');
+ const trigger=page.locator('button[data-photo-open]').first(),dialog=page.getByRole('dialog');
+ await trigger.click();await expect(dialog).toBeVisible();
+ await expect(page.locator('[data-viewer-count]')).toHaveText('01 / 02');
+ await expect.poll(()=>page.locator('[data-viewer-image]').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ await page.getByRole('button',{name:'Next photograph'}).click();
+ await expect(page.locator('[data-viewer-count]')).toHaveText('02 / 02');
+ await page.keyboard.press('ArrowLeft');await expect(page.locator('[data-viewer-count]')).toHaveText('01 / 02');
+ await page.getByRole('button',{name:'Close photograph viewer'}).click();
+ await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
+ await trigger.click();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();
+});
+test('all five effects and both glyph sets persist; reduced motion and pause work',async({page})=>{
+ await page.goto('/');
+ const mode=page.locator('[data-effect]'),glyph=page.locator('[data-glyph-set]'),status=page.locator('[data-signal-status]');
+ await expect(mode).toHaveValue('interference');await expect(status).toHaveText('LIVE');
+ for(const value of ['signal','chladni','moire','phase-lattice','interference']){
+  await mode.selectOption(value);await expect(status).toHaveText('LIVE');
+ }
+ await glyph.selectOption('arabic');await mode.selectOption('moire');
+ await page.reload();await expect(mode).toHaveValue('moire');await expect(glyph).toHaveValue('arabic');
+ await page.locator('#motion-toggle').click();await expect(status).toHaveText('STATIC');
+ await page.reload();await expect(page.locator('#motion-toggle')).toHaveText('Resume motion');
+ await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('#motion-toggle')).toBeDisabled();
+ await expect(status).toHaveText('STATIC');
+});
+test('keyboard-accessible navigation and WCAG A/AA automated audit',async({page,browserName},testInfo)=>{
+ test.skip(testInfo.project.name!=='chromium','Single representative engine for axe');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const route of ['/','/software/','/photography/35mm/']){
+  await page.goto(route);await page.evaluate(()=>document.fonts.ready);
+  const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
+ }
+});
+test('old collection address redirects',async({page})=>{
+ await page.goto('/photography/maryam-analogue-study/');
+ await expect(page).toHaveURL(/\/photography\/35mm\/$/);
+});
+test('no-JS gallery remains readable',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});
+ try{const page=await context.newPage();await page.goto('http://127.0.0.1:4321/photography/35mm/');await expect(page.locator('h1')).toHaveText('~/photography/35mm/');await expect(page.locator('button[data-photo-open]').first()).toBeDisabled();await expect(page.locator('.exhibit-photo img').first()).toBeVisible()}finally{await context.close()}
+});

@@ -9,3 +9,5 @@
 - [ ] M6: Launch, remove noindex and development indicator, verify HTTPS.
 
 Owner approved direct live previews on alsiniz.com: validate on development branch/PR, then merge passing changes to main and publish via Actions for feedback. Public preview is not private. DNS/CNAME unchanged. Photography assets received; film media and biography details pending. Initial dependencies pinned; commit generated lockfile after first successful install. No measured performance claims yet.
+
+CI quality-gate work: lockfile, type checks, browser engines, accessibility, performance budgets, heap/offscreen smoke checks, image cache, security audit and deployment smoke tests. Validate the gates before marking M5 complete. Cross-run screenshot baseline approval and physical-device GPU/battery profiling remain follow-ups.

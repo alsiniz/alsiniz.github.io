@@ -1,7 +1,7 @@
 name: Validate and deploy Pages
 on:
   push:
-    branches: [main, m1-foundation]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -15,27 +15,95 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          cache: npm
+      - run: npm ci
+      - name: Restore photography derivatives
+        uses: actions/cache@v4
+        with:
+          path: .cache/photography
+          key: photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs', 'package-lock.json') }}-${{ hashFiles('assets/photography/**/*.jpg', 'assets/photography/**/*.jpeg', 'assets/photography/**/*.png', 'assets/photography/**/*.webp', 'assets/photography/**/*.avif') }}
+          restore-keys: |
+            photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs', 'package-lock.json') }}-
       - run: npm run build
+      - run: npm run check
       - run: npm test
-      - name: Upload dependency lockfile for initial setup
+      - run: npm run test:cache
+      - name: Verify no redundant photo encoding
+        run: PHOTO_CACHE_REQUIRE_WARM=1 node scripts/photography.mjs
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high
+      - name: Full tooling dependency audit (report)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+      - name: Upload validated site
         uses: actions/upload-artifact@v4
         with:
-          name: dependency-lockfile
-          path: package-lock.json
+          name: validated-site
+          path: dist
+          include-hidden-files: true
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-site
+          path: dist
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+  performance:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-site
+          path: dist
+      - run: npm run test:performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-report
+          path: .lighthouseci
+          include-hidden-files: true
+          retention-days: 7
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [build, browser, performance]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -47,3 +115,18 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check published revision and routes
+        env:
+          EXPECTED: ${{ github.sha }}
+        run: |
+          set -eu
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error --location --max-time 15 https://alsiniz.com/ | grep -F "rev: ${EXPECTED:0:7}"; then
+              for route in software/ photography/ photography/35mm/ film/ about/; do
+                curl --fail --silent --show-error --location --max-time 15 -o /dev/null "https://alsiniz.com/$route"
+              done
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
