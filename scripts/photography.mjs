@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { join, basename, extname } from 'node:path';
-import { createHash } from 'node:crypto';
+import {stat} from 'node:fs/promises';
+import {sha256,publishVariant} from './photo-cache.mjs';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 
@@ -8,7 +9,9 @@ const root='assets/photography', output='public/media/photography';
 const targets=[480,1440,2560], imageExt=/\.(jpe?g|png|webp|avif)$/i;
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const uncode=s=>s.replace(/^`|`$/g,'');
-const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12);
+const cacheDir='.cache/photography';
+let hits=0,misses=0;
+const usedCache=new Set();
 // Explicit initial editorial sequence; future collections follow alphabetically.
 const preferred=['ali-f-mostafa','maryam-omaira','craveshack','dee-by-dalia','35mm','play-restaurant','say-it','the-question-of-palestine'];
 const collections=[], used=new Set();
@@ -44,12 +47,16 @@ for(const folder of (await readdir(root,{withFileTypes:true})).filter(d=>d.isDir
   const meta=await sharp(bytes).metadata();
   const long=Math.max(meta.width||0,meta.height||0);
   assert.ok(long>0,'Invalid image: '+row.filename);
-  const stem=slug(basename(row.filename,extname(row.filename)))+'-'+hash(bytes);
+  const sourceHash=sha256(bytes);
+  const stem=slug(basename(row.filename,extname(row.filename)))+'-'+sourceHash.slice(0,12);
   const variants=[];
   for(const edge of [...new Set(targets.map(t=>Math.min(t,long)))]){
    const filename=stem+'-'+edge+'.webp';
-   const info=await sharp(bytes).rotate().resize({width:edge,height:edge,fit:'inside',withoutEnlargement:true}).toColourspace('srgb').webp({quality:edge<=480?82:88,effort:4}).toFile(join(output,id,filename));
-   variants.push({url:'/media/photography/'+id+'/'+filename,width:info.width,height:info.height,bytes:info.size});
+   const destination=join(output,id,filename);
+   const info=await publishVariant({bytes,sourceHash,edge,destination,cacheDir});
+   if(info.hit)hits++;else misses++;
+   usedCache.add(info.key+'.webp');
+   variants.push({url:'/media/photography/'+id+'/'+filename,width:info.width,height:info.height,bytes:(await stat(destination)).size});
   }
   images.push({...row,variants});
  }
@@ -61,3 +68,9 @@ const rank=id=>{const i=preferred.indexOf(id);return i<0?preferred.length:i};
 collections.sort((a,b)=>rank(a.slug)-rank(b.slug)||a.slug.localeCompare(b.slug));
 await writeFile('src/data/photography.generated.json',JSON.stringify(collections,null,2)+'\n');
 console.log('Photography: '+collections.length+' collections, '+collections.reduce((n,c)=>n+c.images.length,0)+' images, '+collections.flatMap(c=>c.images).flatMap(i=>i.variants).reduce((n,v)=>n+v.bytes,0)+' derivative bytes.');
+
+// Keep only currently referenced cache entries; public output was rebuilt from the manifest.
+await mkdir(cacheDir,{recursive:true});
+for(const entry of await readdir(cacheDir,{withFileTypes:true}))if(entry.isFile()&&entry.name.endsWith('.webp')&&!usedCache.has(entry.name))await rm(join(cacheDir,entry.name));
+console.log('Photography cache: '+hits+' reused, '+misses+' encoded.');
+if(process.env.PHOTO_CACHE_REQUIRE_WARM==='1')assert.equal(misses,0,'Warm cache unexpectedly re-encoded photographs');

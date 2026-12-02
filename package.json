@@ -10,11 +10,23 @@
     "dev": "node scripts/fonts.mjs && node scripts/photography.mjs && astro dev",
     "build": "node scripts/fonts.mjs && node scripts/photography.mjs && astro build",
     "preview": "astro preview",
-    "test": "node scripts/verify.mjs"
+    "test": "node scripts/verify.mjs",
+    "check": "astro check",
+    "test:cache": "node --test tests/photo-cache.test.mjs",
+    "test:browser": "playwright test",
+    "test:performance": "lhci autorun"
   },
   "dependencies": {
-    "astro": "7.4.6",
+    "astro": "7.4.14",
     "hack-font": "3.3.0",
-    "sharp": "0.34.5"
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3"
   }
 }
