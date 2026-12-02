@@ -79,8 +79,12 @@ jobs:
           name: validated-site
           path: dist
       - name: Verify preinstalled browser binaries
+        env:
+          HOME: /root
         run: node --input-type=module -e "import {chromium,firefox,webkit} from 'playwright'; for (const engine of [chromium,firefox,webkit]) {const browser=await engine.launch(); await browser.close()}"
       - run: npm run test:browser
+        env:
+          HOME: /root
       - uses: actions/upload-artifact@v4
         if: always()
         with:
