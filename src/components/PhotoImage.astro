@@ -1,0 +1,10 @@
+---
+import type {Photo} from '../data/photography';
+interface Props {photo:Photo;sizes:string;class?:string;eager?:boolean;thumbnail?:boolean}
+const {photo,sizes,class:className,eager=false,thumbnail=false}=Astro.props;
+const variants=thumbnail?photo.variants.slice(0,2):photo.variants;
+const fallback=variants[Math.min(1,variants.length-1)];
+const largest=variants[variants.length-1];
+const srcset=variants.map(v=>v.url+' '+v.width+'w').join(', ');
+---
+<img class={className} src={fallback.url} srcset={srcset} sizes={sizes} width={largest.width} height={largest.height} alt={photo.alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':undefined} decoding="async"/>

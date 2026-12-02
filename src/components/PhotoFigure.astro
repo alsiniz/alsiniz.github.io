@@ -1,0 +1,11 @@
+---
+import PhotoImage from './PhotoImage.astro';
+import type {Photo} from '../data/photography';
+interface Props {photo:Photo;sizes:string;eager?:boolean;wide?:boolean;total:number}
+const {photo,sizes,eager=false,wide=false,total}=Astro.props;
+const full=photo.variants[photo.variants.length-1];
+---
+<figure class:list={['exhibit-photo',{'exhibit-wide':wide}]}>
+<a class="photo-open" href={full.url} data-photo-open data-alt={photo.alt} data-caption={photo.caption} aria-label={'Enlarge photograph '+photo.order+' of '+total+': '+photo.alt}><PhotoImage photo={photo} sizes={sizes} eager={eager}/></a>
+<figcaption><span>{String(photo.order).padStart(2,'0')} / {String(total).padStart(2,'0')}</span>{photo.caption&&<span>{photo.caption}</span>}</figcaption>
+</figure>

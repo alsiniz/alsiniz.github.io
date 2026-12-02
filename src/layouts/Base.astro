@@ -22,7 +22,7 @@ const links=[['01','Code','/software/','blue'],['02','Photography','/photography
 <div class="spectrum" aria-hidden="true">{Array.from({length:7},()=> <span/>)}</div>
 <header class="shell masthead">
 <a class="brand" href="/" aria-label="alsiniz home">alsiniz<span>.</span><small> / personal index</small></a>
-<nav aria-label="Main navigation">{links.map(([n,label,url,c])=><a class={c} href={url} aria-current={Astro.url.pathname===url?'page':undefined}><span>{n}/</span>{label}</a>)}</nav>
+<nav aria-label="Main navigation">{links.map(([n,label,url,c])=><a class={c} href={url} aria-current={(Astro.url.pathname===url||Astro.url.pathname.startsWith(url))?'page':undefined}><span>{n}/</span>{label}</a>)}</nav>
 </header>
 <main id="content" class="shell"><slot/></main>
 <footer class="shell footer"><div class="footerline footer-build"><span class="orange build-label">● DEVELOPMENT BUILD</span><span class="build-revision">rev: {revision}</span><button id="motion-toggle" type="button" hidden aria-pressed="false">Pause motion</button></div><div class="footerline"><span>© {new Date().getFullYear()} alsiniz.</span><a href="https://github.com/alsiniz">GitHub ↗</a><span>EOF_</span></div></footer>

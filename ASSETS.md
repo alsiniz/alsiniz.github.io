@@ -17,3 +17,6 @@ Project SVGs stored in `public/images/projects/` for local delivery. All three p
 
 ## Arabic glyph study
 The nine isolated geometric Arabic letter outlines in `src/scripts/arabic-glyphs.ts` are derived from Noto Kufi Arabic Regular v2.102 (Copyright 2019 Google LLC, SIL Open Font License 1.1), normalised on a shared 100-unit canvas and sorted by filled area. They are graphical artwork, not a redistributed font file. Source: https://github.com/notofonts/arabic .
+
+## Photography publishing pipeline
+`node scripts/photography.mjs` runs before Astro dev/build. A `collection.md` is required to publish a folder (the inbox is never published). Its cover, category, description, metadata and numbered image table drive the archive. Every supported image in a published folder must appear exactly once with alt text. Generated WebP variants have 480/1440/2560px long-edge targets, no upscaling, EXIF orientation applied, sRGB colour space, and no EXIF/IPTC/XMP. Generated files and manifest are ignored in Git; source files are unchanged. Use content-hashed image names; all media is local and generated at build time.

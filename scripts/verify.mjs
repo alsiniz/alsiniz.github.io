@@ -61,3 +61,33 @@ for(const name of ['lysnav','chromapact']){
 const inputEtch=await readFile('dist/images/projects/inputetch.svg','utf8');
 assert.match(inputEtch,/<rect x="1" y="1" width="62" height="62" rx="15" fill="#b16286" stroke="#ebdbb2" stroke-width="1" vector-effect="non-scaling-stroke"\/>/);
 for(const colour of ['#d3869b','#8ec07c','#83a598','#b8bb26'])assert.ok(chromapact.includes('fill="'+colour+'"'));
+
+const manifest=JSON.parse(await readFile('src/data/photography.generated.json','utf8'));
+const archive=await readFile('dist/photography/index.html','utf8');
+assert.ok(manifest.length>=8,'Existing collections missing');
+let imageTotal=0,mediaBytes=0;
+const {default:sharp}=await import('sharp');
+for(const c of manifest){
+ const html=await readFile('dist/photography/'+c.slug+'/index.html','utf8');
+ assert.ok(archive.includes('href="/photography/'+c.slug+'/"'),'Missing collection link');
+ assert.equal([...html.matchAll(/<a\b[^>]*\sdata-photo-open(?:\s|=|>)/g)].length,c.images.length);
+ assert.match(html,/<dialog[^>]*data-photo-viewer/);
+ assert.match(html,/noindex,nofollow/);
+ for(const image of c.images){
+  imageTotal++;assert.ok(image.alt);
+  const largest=image.variants.at(-1);
+  assert.ok(html.includes('href="'+largest.url+'"'),'Missing full-size link');
+  for(const v of image.variants){
+   assert.ok(v.url.startsWith('/media/photography/'));
+   const file='dist'+v.url,info=await sharp(file).metadata();
+   assert.equal(info.format,'webp');assert.equal(info.width,v.width);assert.equal(info.height,v.height);
+   assert.ok(Math.max(info.width,info.height)<=2560);
+   assert.ok(!info.exif&&!info.iptc&&!info.xmp,'Private metadata in '+v.url);
+   mediaBytes+=(await stat(file)).size;
+  }
+ }
+}
+assert.ok(imageTotal>=32,'Existing photographs missing');
+assert.doesNotMatch(home,/Photography archive in preparation/);
+assert.ok(mediaBytes<150*1024*1024,'Photography budget exceeded');
+console.log('Photography verified: '+manifest.length+' routes, '+imageTotal+' photographs, '+(mediaBytes/1024/1024).toFixed(2)+' MiB responsive media.');

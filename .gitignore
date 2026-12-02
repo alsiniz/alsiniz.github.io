@@ -155,3 +155,7 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Generated photography assets and build manifest
+/public/media/photography/
+/src/data/photography.generated.json
