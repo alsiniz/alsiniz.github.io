@@ -11,7 +11,7 @@
 
 ## Description
 
-Just having a bit of fun with 35mm Ilford Delta 3200 in an abandoned house. Playing with the grain, light and shadows, and seeing what comes out.
+Just a bit of fun with 35mm Ilford Delta 3200 in an abandoned house. Playing with grain, light and shadows, and seeing what comes out.
 
 ## Image order
 
