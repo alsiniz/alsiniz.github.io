@@ -1,16 +1,17 @@
-# Maryam — An Analogue Study
+# ~/photography/35mm/
 
 - **Category:** Personal & Experimental
-- **Type:** Independent photographic study
+- **Type:** Personal film photography
 - **Location:** Abandoned house
 - **Medium:** 35mm black-and-white film; Ilford Delta 3200
 - **Camera:** Canon EOS 1000
 - **Credits:** Photography: Nizar Al Sibai
+- **Clothing:** Maryam Omaira
 - **Cover:** `01.jpg`
 
 ## Description
 
-An independent photographic study exploring visual directions for future work with Maryam Omaira. Photographed on 35mm film in an abandoned house, the images explore grain, shadow and architectural space.
+Just having a bit of fun with 35mm Ilford Delta 3200 in an abandoned house. Playing with the grain, light and shadows, and seeing what comes out.
 
 ## Image order
 

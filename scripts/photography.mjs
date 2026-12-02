@@ -10,7 +10,7 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const uncode=s=>s.replace(/^`|`$/g,'');
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12);
 // Explicit initial editorial sequence; future collections follow alphabetically.
-const preferred=['ali-f-mostafa','maryam-omaira','craveshack','dee-by-dalia','maryam-analogue-study','play-restaurant','say-it','the-question-of-palestine'];
+const preferred=['ali-f-mostafa','maryam-omaira','craveshack','dee-by-dalia','35mm','play-restaurant','say-it','the-question-of-palestine'];
 const collections=[], used=new Set();
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
