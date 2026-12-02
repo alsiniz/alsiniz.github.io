@@ -26,9 +26,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache/photography
-          key: photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs', 'package-lock.json') }}-${{ hashFiles('assets/photography/**/*.jpg', 'assets/photography/**/*.jpeg', 'assets/photography/**/*.png', 'assets/photography/**/*.webp', 'assets/photography/**/*.avif') }}
+          key: photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs') }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('assets/photography/**/*.jpg', 'assets/photography/**/*.jpeg', 'assets/photography/**/*.png', 'assets/photography/**/*.webp', 'assets/photography/**/*.avif') }}
           restore-keys: |
-            photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs', 'package-lock.json') }}-
+            photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs') }}-${{ hashFiles('package-lock.json') }}-
+            photos-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/photo-cache.mjs') }}-
       - run: npm run build
       - run: npm run check
       - run: npm test
