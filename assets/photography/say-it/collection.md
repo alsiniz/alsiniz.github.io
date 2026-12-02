@@ -5,7 +5,7 @@
 - **Location:** Jumeirah, Dubai, UAE
 - **Medium:** Digital photography
 - **Credits:** Photography: Nizar Al Sibai
-- **Cover:** `Say-it.jpg`
+- **Cover:** `01.jpg`
 
 ## Description
 
@@ -15,4 +15,4 @@ A monochrome portrait photographed in an abandoned house in Jumeirah, incorporat
 
 | Order | Filename | Alt text | Caption |
 | --- | --- | --- | --- |
-| 1 | `Say-it.jpg` | Black-and-white photograph of a woman wearing sunglasses and holding a camera while seated in a wicker chair beneath Arabic graffiti reading قولها. |  |
+| 1 | `01.jpg` | Black-and-white photograph of a woman wearing sunglasses and holding a camera while seated in a wicker chair beneath Arabic graffiti reading قولها. |  |

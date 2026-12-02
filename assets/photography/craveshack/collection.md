@@ -6,7 +6,7 @@
 - **Date:** 2018
 - **Location:** Dubai, UAE
 - **Credits:** Photography, food styling and composition: Nizar Al Sibai
-- **Cover:** `CraveShack.jpg`
+- **Cover:** `01.jpg`
 
 ## Description
 
@@ -16,9 +16,9 @@ A menu shoot and social media campaign photographed on location at CraveShack in
 
 | Order | Filename | Alt text | Caption |
 | --- | --- | --- | --- |
-| 1 | `CraveShack.jpg` | Overhead view of creamy seafood with prawns and a mussel in a black dish on a wooden board and pastel branded paper. |  |
-| 2 | `CraveShack2.jpg` | A hand holds a lime wedge above breaded rings in a copper basket beside orange dipping sauce. |  |
-| 3 | `CraveShack3.jpg` | Orange-glazed bites topped with sliced green onion in a stemmed glass. |  |
-| 4 | `CraveShack6.jpg` | An open flatbread topped with crispy breaded pieces, vegetables and orange sauce, with a lime wedge. |  |
-| 5 | `CraveShack5.jpg` | Overhead view of seafood pasta with tomatoes, grated cheese and basil in a white bowl. |  |
-| 6 | `CraveShack4.jpg` | A split cooked fish with leafy salad, cherry tomatoes and lime, with other dishes behind it. |  |
+| 1 | `01.jpg` | Overhead view of creamy seafood with prawns and a mussel in a black dish on a wooden board and pastel branded paper. |  |
+| 2 | `02.jpg` | A hand holds a lime wedge above breaded rings in a copper basket beside orange dipping sauce. |  |
+| 3 | `03.jpg` | Orange-glazed bites topped with sliced green onion in a stemmed glass. |  |
+| 4 | `04.jpg` | An open flatbread topped with crispy breaded pieces, vegetables and orange sauce, with a lime wedge. |  |
+| 5 | `05.jpg` | Overhead view of seafood pasta with tomatoes, grated cheese and basil in a white bowl. |  |
+| 6 | `06.jpg` | A split cooked fish with leafy salad, cherry tomatoes and lime, with other dishes behind it. |  |

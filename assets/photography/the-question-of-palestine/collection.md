@@ -5,7 +5,7 @@
 - **Location:** Jumeirah, Dubai, UAE
 - **Medium:** Digital photography
 - **Credits:** Photography: Nizar Al Sibai
-- **Cover:** `The-Question-of-Palestine.jpg`
+- **Cover:** `01.jpg`
 
 ## Description
 
@@ -15,4 +15,4 @@ A photograph from an informal shoot with a friend in Jumeirah, Dubai. The title 
 
 | Order | Filename | Alt text | Caption |
 | --- | --- | --- | --- |
-| 1 | `The-Question-of-Palestine.jpg` | A woman seen from behind in a white garment with red embroidery stands at a bright open window in a weathered room. |  |
+| 1 | `01.jpg` | A woman seen from behind in a white garment with red embroidery stands at a bright open window in a weathered room. |  |
