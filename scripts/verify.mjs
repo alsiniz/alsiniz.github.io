@@ -116,3 +116,22 @@ assert.match(renderer,/let effect='interference'/);assert.doesNotMatch(renderer,
 const boldGlyphs=await readFile('src/scripts/arabic-glyphs.ts','utf8');assert.match(boldGlyphs,/Noto Kufi Arabic Bold v2\.102/);
 const {arabicGlyphs}=await import('../src/scripts/arabic-glyphs.ts');assert.equal(arabicGlyphs.length,10);assert.equal(arabicGlyphs[0],'');assert.ok(arabicGlyphs.slice(1).every(p=>p.startsWith('M')));
 console.log('ASCII stable viewport grid, frame-rate tiers, default Interference and Arabic Bold glyphs verified.');
+
+const {extraStudies,isExtraStudy,createStudyField}=await import('../src/scripts/ascii-studies.ts');
+assert.deepEqual([...extraStudies],['chladni','moire','phase-lattice']);
+assert.equal(isExtraStudy('vortex'),false);
+assert.doesNotMatch(home,/<option value="vortex"/);
+const coords=Float32Array.from({length:41},(_,i)=>(i-20)/16);
+const studyField=createStudyField(coords,coords);
+for(const mode of extraStudies){
+ assert.match(home,new RegExp('<option value="'+mode+'">'));
+ assert.ok(isExtraStudy(mode));
+ studyField.prepare(mode,0);
+ const initial=Array.from({length:41*41},(_,i)=>studyField.sample(i%41,Math.floor(i/41)));
+ assert.ok(initial.every(v=>Number.isFinite(v)&&Math.abs(v)<=2.000001));
+ assert.ok(Math.max(...initial)-Math.min(...initial)>.5,'Insufficient pattern variation: '+mode);
+ if(mode==='chladni')for(let i=0;i<41;i++)assert.ok(Math.abs(studyField.sample(i,i))<1e-6);
+ studyField.prepare(mode,3);
+ assert.ok(initial.some((v,i)=>Math.abs(v-studyField.sample(i%41,Math.floor(i/41)))>.05),'Pattern is static: '+mode);
+}
+console.log('All three new wave studies verified: selector entries, finite fields, spatial variation, animated variation and Chladni diagonal nodes.');

@@ -1,11 +1,12 @@
 import { arabicGlyphs } from './arabic-glyphs';
 import { FRAME_RATES,gridFor,backingDpr,nextRate } from './ascii-quality';
+import { extraStudies,isExtraStudy,createStudyField } from './ascii-studies';
 const palette=['#458588','#83a598','#8ec07c','#b8bb26','#fabd2f','#d3869b','#ebdbb2'];
 const glyphs=' .:-=+*#%@';
 const STORAGE='alsiniz-motion-paused';
 const EFFECT_STORAGE='alsiniz-ascii-study';
 const GLYPH_STORAGE='alsiniz-glyph-set';
-const modes=['interference','signal'];
+const modes=['interference','signal',...extraStudies];
 const ribbonColours=[3,5,1];
 export function initMotion(){
  const button=document.querySelector<HTMLButtonElement>('#motion-toggle');
@@ -32,6 +33,7 @@ export function initMotion(){
  let atlas:HTMLCanvasElement|null=null,gw=0,gh=0,atlasSet='',layoutDpr=0,layoutWidth=0,layoutHeight=0;
  let xs=new Float32Array(0),ys=new Float32Array(0),y1sq=new Float32Array(0),y2sq=new Float32Array(0),x1sq=new Float32Array(0),x2sq=new Float32Array(0);
  let centers=new Float32Array(0),widths=new Float32Array(0),signalY=new Float32Array(0);
+ let studyField:ReturnType<typeof createStudyField>|null=null;
  const permitted=()=>ready&&visible&&!paused&&!media.matches&&!document.hidden;
  function stop(){if(frame)cancelAnimationFrame(frame);if(timer)clearTimeout(timer);frame=timer=last=0}
  function resetRate(){tier=slow=fast=0;last=0}
@@ -60,6 +62,7 @@ export function initMotion(){
    const scale=Math.min(w,h)*.43;
    xs=Float32Array.from({length:cols},(_,x)=>((x+.5)*w/cols-w/2)/scale);
    ys=Float32Array.from({length:rows},(_,y)=>((y+.5)*h/rows-h/2)/scale);
+   studyField=createStudyField(xs,ys);
    y1sq=Float32Array.from(ys,y=>(y+.13)**2);
    y2sq=Float32Array.from(ys,y=>(y-.13)**2);
    x1sq=new Float32Array(cols);x2sq=new Float32Array(cols);
@@ -87,6 +90,7 @@ export function initMotion(){
   if(!atlas||!cols||!rows)return;
   const w=canvas.width,h=canvas.height,dx=w/cols,dy=h/rows;
   const signal=effect==='signal',phase=t*2;
+  const extra=isExtraStudy(effect)?effect:null;
   if(signal){
    for(let x=0;x<cols;x++){
     const xx=((x+.5)/cols-.5)*2;
@@ -96,6 +100,8 @@ export function initMotion(){
      widths[j]=.16+.04*Math.cos(xx*3+p);
     }
    }
+  }else if(extra){
+   studyField!.prepare(extra,t);
   }else{
    const shift=.63+.12*Math.sin(t*.4);
    for(let x=0;x<cols;x++){x1sq[x]=(xs[x]+shift)**2;x2sq[x]=(xs[x]-shift)**2}
@@ -109,6 +115,15 @@ export function initMotion(){
      if(d>width)continue;
      const v=1-d/width;
      if(v>l){l=v;c=ribbonColours[k]}
+    }
+   }else if(extra){
+    const v=studyField!.sample(x,y);
+    if(extra==='chladni'){
+     l=1-Math.abs(v)*3.5;c=l>.8?6:l>.5?3:1;
+    }else if(extra==='moire'){
+     l=(Math.abs(v)-.26)/.74;c=v>0?(l>.7?1:0):(l>.7?5:2);
+    }else{
+     l=(Math.abs(v)-.24)/.76;c=v>0?(l>.7?4:3):(l>.7?5:1);
     }
    }else{
     const r1=Math.sqrt(x1sq[x]+y1sq[y]),r2=Math.sqrt(x2sq[x]+y2sq[y]);
