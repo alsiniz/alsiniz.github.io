@@ -70,7 +70,7 @@ const {default:sharp}=await import('sharp');
 for(const c of manifest){
  const html=await readFile('dist/photography/'+c.slug+'/index.html','utf8');
  assert.ok(archive.includes('href="/photography/'+c.slug+'/"'),'Missing collection link');
- assert.equal([...html.matchAll(/data-photo-open\b/g)].length,c.images.length);
+ assert.equal([...html.matchAll(/<a\b[^>]*\sdata-photo-open(?:\s|=|>)/g)].length,c.images.length);
  assert.match(html,/<dialog[^>]*data-photo-viewer/);
  assert.match(html,/noindex,nofollow/);
  for(const image of c.images){
