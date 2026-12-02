@@ -1,0 +1,28 @@
+name: Refresh vulnerable dependency pins (one-time)
+on:
+  push:
+    branches: [ci/quality-gates]
+permissions:
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    if: github.actor == 'alsiniz'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Resolve patched Astro and Sharp versions
+        run: npm install --package-lock-only --ignore-scripts --save-exact --no-audit --no-fund astro@7.4.14 sharp@0.35.6
+      - name: Commit updated dependency pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package.json package-lock.json
+          git commit -m 'Update Astro and Sharp to audited patched versions'
+          git push "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}.git" HEAD:ci/quality-gates
