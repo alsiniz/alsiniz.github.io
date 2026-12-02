@@ -17,7 +17,11 @@ export function initPhotoViewer(){
   img.alt=photo.dataset.alt||'';img.src=photo.dataset.photoSrc!;
   count.textContent=String(index+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
   caption.textContent=photo.dataset.caption||'';
-  prev.disabled=index===0;next.disabled=index===photos.length-1;
+  const focused=document.activeElement,atStart=index===0,atEnd=index===photos.length-1;
+  // Transfer focus before disabling the active control at either boundary.
+  if(focused===prev&&atStart){next.disabled=atEnd;(atEnd?close:next).focus({preventScroll:true})}
+  if(focused===next&&atEnd){prev.disabled=atStart;(atStart?close:prev).focus({preventScroll:true})}
+  prev.disabled=atStart;next.disabled=atEnd;
  }
  const deter=(e:Event)=>e.preventDefault();
  photos.forEach((photo,i)=>{
@@ -32,7 +36,8 @@ export function initPhotoViewer(){
  frame.addEventListener('dragstart',deter);
  close.addEventListener('click',()=>dialog.close());
  prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
- dialog.addEventListener('keydown',e=>{
+ document.addEventListener('keydown',e=>{
+  if(!dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}
   if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}
  });

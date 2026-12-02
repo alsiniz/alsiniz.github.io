@@ -18,9 +18,13 @@ test('viewer opens, changes photographs, closes and restores focus',async({page}
  await trigger.click();await expect(dialog).toBeVisible();
  await expect(page.locator('[data-viewer-count]')).toHaveText('01 / 02');
  await expect.poll(()=>page.locator('[data-viewer-image]').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
- await page.getByRole('button',{name:'Next photograph'}).click();
+ const next=page.getByRole('button',{name:'Next photograph'}),prev=page.getByRole('button',{name:'Previous photograph'});
+ await next.focus();await next.click();
  await expect(page.locator('[data-viewer-count]')).toHaveText('02 / 02');
+ await expect(next).toBeDisabled();await expect(prev).toBeFocused();
  await page.keyboard.press('ArrowLeft');await expect(page.locator('[data-viewer-count]')).toHaveText('01 / 02');
+ await expect(prev).toBeDisabled();await expect(next).toBeFocused();
+ await page.keyboard.press('ArrowRight');await expect(page.locator('[data-viewer-count]')).toHaveText('02 / 02');
  await page.getByRole('button',{name:'Close photograph viewer'}).click();
  await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
  await trigger.click();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();

@@ -21,7 +21,7 @@ const links=[['01','Code','/software/','blue'],['02','Photography','/photography
 <a class="skip" href="#content">Skip to content</a>
 <div class="spectrum" aria-hidden="true">{Array.from({length:7},()=> <span/>)}</div>
 <header class="shell masthead">
-<a class="brand" href="/" aria-label="alsiniz home">alsiniz<span>.</span><small> / personal index</small></a>
+<a class="brand" href="/" aria-label="alsiniz. / personal index, home">alsiniz<span>.</span><small> / personal index</small></a>
 <nav aria-label="Main navigation">{links.map(([n,label,url,c])=><a class={c} href={url} aria-current={(Astro.url.pathname===url||Astro.url.pathname.startsWith(url))?'page':undefined}><span>{n}/</span>{label}</a>)}</nav>
 </header>
 <main id="content" class="shell"><slot/></main>
