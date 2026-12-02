@@ -7,13 +7,14 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node scripts/fonts.mjs && astro dev",
-    "build": "node scripts/fonts.mjs && astro build",
+    "dev": "node scripts/fonts.mjs && node scripts/photography.mjs && astro dev",
+    "build": "node scripts/fonts.mjs && node scripts/photography.mjs && astro build",
     "preview": "astro preview",
     "test": "node scripts/verify.mjs"
   },
   "dependencies": {
     "astro": "7.4.6",
-    "hack-font": "3.3.0"
+    "hack-font": "3.3.0",
+    "sharp": "0.34.5"
   }
 }

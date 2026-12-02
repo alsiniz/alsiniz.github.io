@@ -1,0 +1,9 @@
+<dialog class="photo-viewer" data-photo-viewer aria-label="Photograph viewer">
+<div class="viewer-top"><p data-viewer-count aria-live="polite"></p><button type="button" data-viewer-close autofocus aria-label="Close photograph viewer">Close ×</button></div>
+<div class="viewer-stage"><button type="button" data-viewer-prev aria-label="Previous photograph">‹</button><img data-viewer-image alt=""/><button type="button" data-viewer-next aria-label="Next photograph">›</button></div>
+<p class="viewer-caption" data-viewer-caption></p>
+</dialog>
+<script>
+import {initPhotoViewer} from '../scripts/photo-viewer';
+initPhotoViewer();
+</script>

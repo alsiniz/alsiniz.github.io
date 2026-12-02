@@ -1,4 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PhotoImage from '../../components/PhotoImage.astro';
+import {collections,cover,collectionUrl,photoCount,imageCount} from '../../data/photography';
 ---
-<Base title="Photography"><section class="pageintro green"><p class="meta">02 / STILL</p><h1>Photography</h1><p>Curated photographic collections.</p></section><div class="empty"><p>The collection archive is in preparation.</p><a href="/">Return to index ↗</a></div></Base>
+<Base title="Photography" description="An archive of selected photography, editorial commissions and personal work.">
+<section class="pageintro photo-intro green"><p class="meta">02 / PHOTOGRAPHY</p><h1>Selected works.</h1><p>An archive of editorial, commercial and personal photography.</p></section>
+<div class="archive-heading"><span class="green">COLLECTIONS / {String(collections.length).padStart(2,'0')}</span><span>{imageCount(photoCount)}</span></div>
+<div class="archive-grid">
+{collections.map((collection,i)=><article class="archive-entry">
+<a href={collectionUrl(collection)} class="archive-link">
+<PhotoImage photo={cover(collection)} sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1248px) 58vw, 690px" class="archive-cover" eager={i===0} thumbnail/>
+<div class="archive-info"><p class="archive-kicker"><span>{collection.category}</span><span>{imageCount(collection.images.length)}</span></p><h2 dir="auto">{collection.title} <span aria-hidden="true" class="green">↗</span></h2>{(collection.details.Date||collection.details.Type)&&<p class="meta">{[collection.details.Type,collection.details.Date].filter(Boolean).join(' / ')}</p>}</div>
+</a>
+</article>)}
+</div>
+</Base>

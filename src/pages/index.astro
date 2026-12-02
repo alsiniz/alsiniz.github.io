@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Signal from '../components/Signal.astro';
 import ProjectCards from '../components/ProjectCards.astro';
+import PhotoImage from '../components/PhotoImage.astro';
+import {collections,cover,photoCount} from '../data/photography';
 ---
 <Base>
 <Signal>
@@ -14,7 +16,7 @@ import ProjectCards from '../components/ProjectCards.astro';
 </div>
 <section class="work" aria-labelledby="code-heading"><div class="sectionhead blue"><h2 id="code-heading">01 / Software</h2><a href="/software/">All projects ↗</a></div><ProjectCards/></section>
 <div class="secondarywork">
-<section class="work"><div class="sectionhead green"><h2>02 / Photography</h2></div><a class="media-placeholder photo" href="/photography/"><span class="motif" aria-hidden="true">[ : : : ]</span><strong>Curated collections ↗</strong><small>Photography archive in preparation.</small></a></section>
+<section class="work"><div class="sectionhead green"><h2>02 / Photography</h2></div>{collections.length>0?<a class="home-photo" href="/photography/"><PhotoImage photo={cover(collections[0])} sizes="(max-width: 620px) calc(100vw - 32px), 48vw" thumbnail/><strong class="green">Selected works ↗</strong><small class="meta">{collections.length} collections / {photoCount} photographs</small></a>:<a class="media-placeholder photo" href="/photography/">Photography archive ↗</a>}</section>
 <section class="work"><div class="sectionhead mauve"><h2>03 / Film</h2></div><a class="media-placeholder film" href="/film/"><span class="motif" aria-hidden="true">[ ▶ ]</span><strong>Showreel ↗</strong><small>Film archive in preparation.</small></a></section>
 </div>
 </Base>
