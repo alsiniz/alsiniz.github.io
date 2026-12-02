@@ -143,3 +143,21 @@ const projectCss=await readFile('src/styles/site.css','utf8');
 assert.match(projectCss,/\.projectmark\{[^}]*align-self:center/);
 assert.match(projectCss,/\.project-platform\{[^}]*text-align:center/);
 console.log('Software icon and platform alignment verified.');
+
+// The renamed film study retains its archive position and supplies the homepage cover.
+const filmStudy=manifest.find(c=>c.slug==='35mm');
+assert.ok(filmStudy);assert.equal(filmStudy.title,'~/photography/35mm/');
+assert.equal(filmStudy.details.Clothing,'Maryam Omaira');
+assert.doesNotMatch(filmStudy.description,/Maryam/);
+assert.equal(filmStudy.images.length,2);assert.equal(filmStudy.images[0].filename,'01.jpg');
+assert.equal(filmStudy.coverIndex,0);
+assert.equal(manifest.some(c=>c.slug==='maryam-analogue-study'),false);
+const feature=home.match(/<a class="home-photo"[^>]*>[\s\S]*?<\/a>/)?.[0];
+assert.ok(feature&&feature.includes(filmStudy.images[0].variants[0].url));
+const filmPage=await readFile('dist/photography/35mm/index.html','utf8');
+assert.match(filmPage,/JUST FOR FUN/);assert.match(filmPage,/Just having a bit of fun with 35mm Ilford Delta 3200/);
+assert.match(filmPage,/<dt>Clothing<\/dt><dd>Maryam Omaira<\/dd>/);
+const moved=await readFile('dist/photography/maryam-analogue-study/index.html','utf8');
+assert.match(moved,/http-equiv="refresh" content="0;url=\/photography\/35mm\//);
+assert.match(moved,/href="\/photography\/35mm\/"/);
+console.log('35mm collection title, credit, homepage photograph and old URL redirect verified.');
