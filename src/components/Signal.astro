@@ -5,17 +5,14 @@
 <div class="signalstage" data-signal aria-hidden="true">
 <pre class="still" aria-hidden="true">{
 Array.from({length:39},(_,y)=>Array.from({length:150},(_,x)=>{
- const u=(x-74.5)/74.5,v=(y-19)/19;
- let light=0;
- for(let k=0;k<3;k++){
-  const center=.56*Math.sin(u*6.2+k*2.094)+.19*Math.sin(u*11.5-k*1.2564)+.17*(k-1);
-  light=Math.max(light,1-Math.abs(v-center)/.16);
- }
+ const X=(x-74.5)*.6/(39*1.2*.43),Y=(y-19)*1.2/(39*1.2*.43);
+ const v=(Math.sin(Math.hypot(X+.63,Y+.13)*13)+Math.sin(Math.hypot(X-.63,Y-.13)*13))*.5;
+ const light=(Math.abs(v)-.28)/.72;
  return light>.08?' .:-=+*#%@'[Math.max(1,Math.min(9,Math.floor(light*9)))]:' ';
 }).join('')).join('\n')
 }</pre>
 <canvas aria-hidden="true" hidden></canvas>
 </div>
 </div>
-<div class="panelbar terminal-status"><div class="terminal-controls"><label class="signal-controls" hidden><span class="green">ASCII / STUDY</span><select data-effect aria-label="ASCII animation study"><option value="signal">Signal</option><option value="interference">Interference</option></select></label><label class="signal-controls" hidden><span>Glyphs</span><select data-glyph-set aria-label="Animation glyph set"><option value="latin">ASCII</option><option value="arabic">Arabic</option></select></label></div><span data-signal-status>STATIC</span></div>
+<div class="panelbar terminal-status"><div class="terminal-controls"><label class="signal-controls" hidden><span class="green">ASCII / STUDY</span><select data-effect aria-label="ASCII animation study"><option value="interference" selected>Interference</option><option value="signal">Signal</option></select></label><label class="signal-controls" hidden><span>Glyphs</span><select data-glyph-set aria-label="Animation glyph set"><option value="latin">ASCII</option><option value="arabic">Arabic</option></select></label></div><span data-signal-status>STATIC</span></div>
 </section>

@@ -21,7 +21,7 @@ Gruvbox Dark only for UI and procedural graphics. No gradients, including SVG gr
 - Contrast must meet WCAG AA for functional text and controls. Do not rely on color alone.
 
 ## Motion
-Canvas 2D cached Hack glyph atlas as baseline; WebGL optional, never required. Discrete palette shading. Max 30 FPS, one active animation at a time, adaptive grid and FPS, cap backing resolution, pause when hidden/offscreen, respect reduced motion and persistent visitor toggle. Provide static fallback and usable content without JS. Target renderer under 20 KB compressed and typical modern-device frame work under 3 ms; measure rather than claim. Avoid heavy graphics frameworks.
+Canvas 2D cached Hack glyph atlas as baseline; WebGL optional, never required. Discrete palette shading. Max 30 FPS, one active animation at a time, viewport-sized fixed grid and adaptive FPS, cap backing resolution, pause when hidden/offscreen, respect reduced motion and persistent visitor toggle. Provide static fallback and usable content without JS. Target renderer under 20 KB compressed and typical modern-device frame work under 3 ms; measure rather than claim. Avoid heavy graphics frameworks.
 
 ## Content
 Software: product showcases (Lysnav, Input Etch, Chromapact), screenshots, verified platform information, releases and external store/download links. Do not expose private source or imply unreleased products are available.
@@ -31,11 +31,11 @@ About: biography and approved contact links.
 
 ## Live design iteration
 - Software project listings are unframed editorial blocks, without terminal title bars, card borders or individual dark window surfaces. Reserve a single terminal frame for the entire homepage hero, including text, software CTA and ASCII artwork. No nested window around the artwork.
-- Owner prefers Signal and Interference. Retain those two studies, default to Signal, and preserve saved selections for either. Final choice pending review. Retain adaptive rendering and reduced-motion controls.
+- Owner prefers Signal and Interference. Retain those two studies, default to Interference, and preserve saved selections for either. Final choice pending review. Retain adaptive rendering and reduced-motion controls.
 
-- Full-bleed ASCII canvas spans the entire terminal content area, behind the real HTML hero copy. Protect each text line using solid #1d2021 inline backing (cloned across wraps), not a separate card, gradient, opacity overlay or dedicated art column. Keep the action button opaque. Retain Signal and Interference, adaptive FPS and the existing cell/DPR caps. Mobile uses the same layered composition.
+- Full-bleed ASCII canvas spans the entire terminal content area, behind the real HTML hero copy. Protect each text line using solid #1d2021 inline backing (cloned across wraps), not a separate card, gradient, opacity overlay or dedicated art column. Keep the action button opaque. Retain Signal and Interference, adaptive FPS and bounded viewport-derived spatial detail. Mobile uses the same layered composition.
 
-- Arabic lettering is an optional glyph-set study alongside the current ASCII symbols. Use embedded isolated Noto Kufi Arabic outlines as Canvas Path2D artwork, not Unicode font rendering. Retain Latin as default; unsupported animation environments use the static fallback. No additional font downloads. Revision footer uses equal side tracks with a centred revision (separate centred row on narrow screens), independent of the motion toggle.
+- Arabic lettering is an optional glyph-set study alongside the current ASCII symbols. Use embedded isolated Noto Kufi Arabic Bold outlines as Canvas Path2D artwork, not Unicode font rendering. Retain Latin as default; unsupported animation environments use the static fallback. No additional font downloads. Revision footer uses equal side tracks with a centred revision (separate centred row on narrow screens), independent of the motion toggle.
 
 - Software listings inherit the global #282828 background; no separate surface, additional padding or overridden text colours. Restore the original editorial grid. All three software logos have a 1px #ebdbb2 non-scaling SVG outline around their original backgrounds. Input Etch retains its mauve background and is displayed with a space between the words. App repository assets remain unchanged.
 
@@ -43,3 +43,5 @@ About: biography and approved contact links.
 
 ## Photography: Editorial Archive / Exhibition
 Owner approved asymmetrical collection index, permanent collection URLs, full-size opening photographs and ordered exhibition layouts. Use native aspect ratios in the collection index and exhibitions, no filters or colour changes. Preserve owner-authored metadata, image order, alt text and captions; omit unknown dates. Maryam Omaira presents full-length/detail pairs; Ali F. Mostafa ends with the published cover. Single-image collections have a full-width exhibition. The archive's initial editorial order is explicit, not chronological. Native dialog viewer opens from accessible buttons (not direct-image anchors) with keyboard, touch and previous/next controls. Without JavaScript, inline photographs remain visible, but enlargement is unavailable. Photo-only drag/context-menu deterrents are not DRM; collection links and normal browser controls remain intact. Software stays first on the homepage.
+
+- Spatial detail is independent of frame-rate adaptation. Use approximately 7 × 10.5 CSS-pixel cells with 32–160 columns and 24–72 rows, capped 2× backing DPR. Adapt FPS only (24/20/16/12/8); sleep between frames, cache glyph atlas and spatial terms, retain crisp static frames under reduced motion. Interference is the default in both the runtime and static fallback; explicit saved selections remain valid. Arabic uses true Bold outlines, not synthetic Unicode font weight. Do not claim device-specific performance until measured.

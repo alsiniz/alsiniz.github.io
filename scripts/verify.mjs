@@ -99,3 +99,20 @@ for(const page of [home,archive]){
  assert.match(page,/<img\b[^>]*data-photo-protect[^>]*draggable="false"/);
 }
 console.log('Photography viewer-only navigation and image drag deterrents verified in generated markup.');
+
+// Regression: small screens must retain spatial detail when frame rates adapt.
+const {gridFor,backingDpr,FRAME_RATES,nextRate}=await import('../src/scripts/ascii-quality.ts');
+assert.deepEqual(gridFor(360,360),{cols:51,rows:34});
+assert.deepEqual(gridFor(320,360),{cols:46,rows:34});
+assert.deepEqual(gridFor(1200,440),{cols:160,rows:42});
+assert.equal(backingDpr(3),2);assert.deepEqual([...FRAME_RATES],[24,20,16,12,8]);
+for(let tier=0;tier<FRAME_RATES.length;tier++){
+ assert.deepEqual(gridFor(360,360),{cols:51,rows:34});
+ assert.equal(nextRate(tier,1),Math.min(4,tier+1));assert.equal(nextRate(tier,-1),Math.max(0,tier-1));
+}
+assert.match(home,/<option value="interference" selected(?:=""|(?=>|\s))[^>]*>Interference/);
+const renderer=await readFile('src/scripts/ascii.ts','utf8');
+assert.match(renderer,/let effect='interference'/);assert.doesNotMatch(renderer,/quality\s*[+\-*/]?=/);
+const boldGlyphs=await readFile('src/scripts/arabic-glyphs.ts','utf8');assert.match(boldGlyphs,/Noto Kufi Arabic Bold v2\.102/);
+const {arabicGlyphs}=await import('../src/scripts/arabic-glyphs.ts');assert.equal(arabicGlyphs.length,10);assert.equal(arabicGlyphs[0],'');assert.ok(arabicGlyphs.slice(1).every(p=>p.startsWith('M')));
+console.log('ASCII stable viewport grid, frame-rate tiers, default Interference and Arabic Bold glyphs verified.');
