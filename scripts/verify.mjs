@@ -102,12 +102,14 @@ console.log('Photography viewer-only navigation and image drag deterrents verifi
 
 // Regression: small screens must retain spatial detail when frame rates adapt.
 const {gridFor,backingDpr,FRAME_RATES,nextRate}=await import('../src/scripts/ascii-quality.ts');
-assert.deepEqual(gridFor(360,360),{cols:51,rows:34});
-assert.deepEqual(gridFor(320,360),{cols:46,rows:34});
-assert.deepEqual(gridFor(1200,440),{cols:160,rows:42});
+assert.deepEqual(gridFor(360,360),{cols:45,rows:27});
+assert.deepEqual(gridFor(320,360),{cols:40,rows:27});
+assert.deepEqual(gridFor(1200,440),{cols:110,rows:33});
+assert.deepEqual(gridFor(1600,1000),{cols:110,rows:56});
+assert.deepEqual(gridFor(100,100),{cols:24,rows:12});
 assert.equal(backingDpr(3),2);assert.deepEqual([...FRAME_RATES],[24,20,16,12,8]);
 for(let tier=0;tier<FRAME_RATES.length;tier++){
- assert.deepEqual(gridFor(360,360),{cols:51,rows:34});
+ assert.deepEqual(gridFor(360,360),{cols:45,rows:27});
  assert.equal(nextRate(tier,1),Math.min(4,tier+1));assert.equal(nextRate(tier,-1),Math.max(0,tier-1));
 }
 assert.match(home,/<option value="interference" selected(?:=""|(?=>|\s))[^>]*>Interference/);
