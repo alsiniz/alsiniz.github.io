@@ -70,13 +70,15 @@ const {default:sharp}=await import('sharp');
 for(const c of manifest){
  const html=await readFile('dist/photography/'+c.slug+'/index.html','utf8');
  assert.ok(archive.includes('href="/photography/'+c.slug+'/"'),'Missing collection link');
- assert.equal([...html.matchAll(/<a\b[^>]*\sdata-photo-open(?:\s|=|>)/g)].length,c.images.length);
+ assert.equal([...html.matchAll(/<button\b[^>]*\sdata-photo-open(?:\s|=|>)/g)].length,c.images.length);
+ assert.doesNotMatch(html,/<a\b[^>]*href="\/media\/photography\//);
+ assert.match(html,/<img\b[^>]*data-photo-protect[^>]*draggable="false"/);
  assert.match(html,/<dialog[^>]*data-photo-viewer/);
  assert.match(html,/noindex,nofollow/);
  for(const image of c.images){
   imageTotal++;assert.ok(image.alt);
   const largest=image.variants.at(-1);
-  assert.ok(html.includes('href="'+largest.url+'"'),'Missing full-size link');
+  assert.ok(html.includes('data-photo-src="'+largest.url+'"'),'Missing viewer source');
   for(const v of image.variants){
    assert.ok(v.url.startsWith('/media/photography/'));
    const file='dist'+v.url,info=await sharp(file).metadata();
@@ -91,3 +93,9 @@ assert.ok(imageTotal>=32,'Existing photographs missing');
 assert.doesNotMatch(home,/Photography archive in preparation/);
 assert.ok(mediaBytes<150*1024*1024,'Photography budget exceeded');
 console.log('Photography verified: '+manifest.length+' routes, '+imageTotal+' photographs, '+(mediaBytes/1024/1024).toFixed(2)+' MiB responsive media.');
+
+for(const page of [home,archive]){
+ assert.doesNotMatch(page,/<a\b[^>]*href="\/media\/photography\//);
+ assert.match(page,/<img\b[^>]*data-photo-protect[^>]*draggable="false"/);
+}
+console.log('Photography viewer-only navigation and image drag deterrents verified in generated markup.');

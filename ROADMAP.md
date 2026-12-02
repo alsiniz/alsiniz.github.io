@@ -2,7 +2,7 @@
 
 - [x] M0: Demoscene Editorial, software-first, combined branding, curated collections, both video providers, strict Gruvbox and Hack.
 - [x] M1: Astro foundation, local font delivery, responsive homepage and navigation, adaptive ASCII renderer, route scaffolds and CI. Live preview deployed; lockfile and extended browser QA remain follow-ups.
-- [ ] M2: Editorial Archive / Exhibition implementation, metadata-driven routes, Sharp responsive WebP pipeline, homepage preview and native dialog viewer. Eight initial collections / 32 photographs. Build validation and owner visual review required.
+- [x] M2: Editorial Archive / Exhibition, metadata-driven routes, Sharp responsive WebP pipeline, homepage preview and native dialog viewer. Eight initial collections / 32 photographs; initial build and validation passed. Follow-up: numbered source filenames and viewer-only navigation with casual copying deterrents. Browser QA remains.
 - [ ] M3: Film reel and YouTube/Vimeo click-to-load playback.
 - [ ] M4: Software showcases, real assets and verified links.
 - [ ] M5: Accessibility, low-end hardware and browser QA, SEO, performance.
