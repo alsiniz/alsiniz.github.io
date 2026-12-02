@@ -155,7 +155,7 @@ assert.equal(manifest.some(c=>c.slug==='maryam-analogue-study'),false);
 const feature=home.match(/<a class="home-photo"[^>]*>[\s\S]*?<\/a>/)?.[0];
 assert.ok(feature&&feature.includes(filmStudy.images[0].variants[0].url));
 const filmPage=await readFile('dist/photography/35mm/index.html','utf8');
-assert.match(filmPage,/JUST FOR FUN/);assert.match(filmPage,/Just having a bit of fun with 35mm Ilford Delta 3200/);
+assert.match(filmPage,/JUST FOR FUN/);assert.equal(filmStudy.description,"Just a bit of fun with 35mm Ilford Delta 3200 in an abandoned house. Playing with grain, light and shadows, and seeing what comes out.");assert.ok(filmPage.includes(filmStudy.description));
 assert.match(filmPage,/<dt>Clothing<\/dt><dd>Maryam Omaira<\/dd>/);
 const moved=await readFile('dist/photography/maryam-analogue-study/index.html','utf8');
 assert.match(moved,/http-equiv="refresh" content="0;url=\/photography\/35mm\//);
