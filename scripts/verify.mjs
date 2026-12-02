@@ -34,6 +34,7 @@ for(const name of ['lysnav','inputetch','chromapact']){
 }
 for(const html of [home,software]){
  assert.match(html,/<div class="projects">/);
+ assert.equal([...html.matchAll(/<p class="meta project-platform">/g)].length,3);
  assert.match(html,/>Input Etch</);
  assert.doesNotMatch(html,/>InputEtch</);
  assert.doesNotMatch(html,/software-surface/);
@@ -137,3 +138,8 @@ for(const mode of extraStudies){
  assert.ok(initial.some((v,i)=>Math.abs(v-studyField.sample(i%41,Math.floor(i/41)))>.05),'Pattern is static: '+mode);
 }
 console.log('All three new wave studies verified: selector entries, finite fields, spatial variation, animated variation and Chladni diagonal nodes.');
+
+const projectCss=await readFile('src/styles/site.css','utf8');
+assert.match(projectCss,/\.projectmark\{[^}]*align-self:center/);
+assert.match(projectCss,/\.project-platform\{[^}]*text-align:center/);
+console.log('Software icon and platform alignment verified.');
