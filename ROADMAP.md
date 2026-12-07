@@ -11,3 +11,5 @@
 Owner approved direct live previews on alsiniz.com: validate on development branch/PR, then merge passing changes to main and publish via Actions for feedback. Public preview is not private. DNS/CNAME unchanged. Photography assets received; film media and biography details pending. Dependencies and transitive lockfile pinned. No measured performance claims yet.
 
 CI quality-gate work: lockfile, type checks, browser engines, accessibility, performance budgets, heap/offscreen smoke checks, image cache, security audit and deployment smoke tests. Validate the gates before marking M5 complete. Cross-run screenshot baseline approval and physical-device GPU/battery profiling remain follow-ups.
+
+M4 partial: Chromapact pre-release product and approved static privacy policy pages, with shared listing links and indexable-page sitemap. Screenshots, demonstrations and verified store link remain pending owner-provided assets and publication. Other software showcases remain pending.

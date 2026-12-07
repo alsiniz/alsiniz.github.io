@@ -3,5 +3,5 @@ import { projects } from '../data/projects';
 ---
 <div class="projects">{projects.map(p=>
 <article class="project">
-<div class="projectbody"><img class="projectmark" src={p.logo} alt="" width="72" height="72" decoding="async"/><p class="meta project-platform">{p.platform}</p><h3>{p.name}</h3><p>{p.description}</p><div class="projectlinks">{p.links.length?p.links.map(l=><a href={l.url}>{l.label} ↗</a>):<span class="meta">In development</span>}</div></div>
+<div class="projectbody"><img class="projectmark" src={p.logo} alt="" width="72" height="72" decoding="async"/><p class="meta project-platform">{p.platform}</p><h3>{p.name}</h3><p>{p.description}</p><div class="projectlinks">{p.page?<a class="project-details" href={p.page}>View {p.name} →</a>:p.links.length?p.links.map(l=><a href={l.url}>{l.label} ↗</a>):<span class="meta">In development</span>}</div></div>
 </article>)}</div>

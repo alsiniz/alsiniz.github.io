@@ -138,7 +138,7 @@ jobs:
           set -eu
           for attempt in $(seq 1 12); do
             if curl --fail --silent --show-error --location --max-time 15 https://alsiniz.com/ | grep -F "rev: ${EXPECTED:0:7}"; then
-              for route in software/ photography/ photography/35mm/ film/ about/; do
+              for route in software/ software/chromapact/ software/chromapact/privacy/ sitemap.xml photography/ photography/35mm/ film/ about/; do
                 curl --fail --silent --show-error --location --max-time 15 -o /dev/null "https://alsiniz.com/$route"
               done
               exit 0

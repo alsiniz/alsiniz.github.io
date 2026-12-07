@@ -161,3 +161,31 @@ const moved=await readFile('dist/photography/maryam-analogue-study/index.html','
 assert.match(moved,/http-equiv="refresh" content="0;url=\/photography\/35mm\//);
 assert.match(moved,/href="\/photography\/35mm\/"/);
 console.log('35mm collection title, credit, homepage photograph and old URL redirect verified.');
+
+const product=await readFile('dist/software/chromapact/index.html','utf8');
+const privacy=await readFile('dist/software/chromapact/privacy/index.html','utf8');
+const sitemap=await readFile('dist/sitemap.xml','utf8');
+for(const [html,route] of [[product,'/software/chromapact/'],[privacy,'/software/chromapact/privacy/']]){
+ const url='https://www.alsiniz.com'+route;
+ assert.ok(html.includes('rel="canonical" href="'+url+'"'));
+ assert.match(html,/name="robots" content="index,follow"/);
+ assert.ok(sitemap.includes('<loc>'+url+'</loc>'));
+ assert.doesNotMatch(html,/contenteditable|name="robots" content="noindex/);
+}
+for(const html of [home,software])assert.match(html,/href="\/software\/chromapact\/"[^>]*>View Chromapact/);
+assert.match(product,/src="\/images\/projects\/chromapact\.svg\?v=3"/);
+assert.match(product,/href="\/software\/chromapact\/privacy\/">Privacy Policy/);
+assert.match(product,/href="mailto:support@alsiniz\.com"/);
+assert.match(product,/has not yet been published/);
+assert.match(product,/\$6\.99 USD/);
+assert.doesNotMatch(product,/play\.google\.com\/store/);
+const approvedPolicy=await readFile('src/data/chromapact-privacy.md','utf8');
+const body=privacy.match(/<article class="policy-copy">([\s\S]*?)<\/article>/)?.[1];
+assert.ok(body,'Missing server-rendered privacy policy');
+const normalize=s=>s.replace(/\s+/g,' ').trim();
+const plain=s=>normalize(s.replace(/<[^>]*>/g,' ').replace(/&(?:#39|apos);/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&#x27;/g,"'"));
+const expected=normalize(approvedPolicy.replace(/^#{1,2} /gm,'').replace(/\*\*/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1'));
+assert.equal(plain(body),expected,'Rendered policy differs from approved wording');
+assert.equal([...body.matchAll(/<h2\b/g)].length,6);
+for(const url of ['https://policies.google.com/privacy','https://www.alsiniz.com/software/chromapact/privacy/','mailto:support@alsiniz.com'])assert.ok(body.includes('href="'+url+'"'),'Missing policy link '+url);
+console.log('Chromapact pages, exact policy wording, canonical URLs, links and sitemap verified.');
