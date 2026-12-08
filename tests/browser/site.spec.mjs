@@ -106,3 +106,27 @@ test('Chromapact product and privacy navigation works without JavaScript',async(
   }
   const response=await page.request.get('/images/projects/chromapact-original-image-256.png');expect(response.ok()).toBe(true);expect(response.headers()['content-type']).toContain('image/png');
  });
+
+ test('footer centres GitHub and revision independently of side labels and motion state',async({page})=>{
+  const check=async()=>{
+   const footer=await page.locator('footer').boundingBox();
+   const centre=footer.x+footer.width/2;
+   for(const selector of ['.footer-github','.build-revision']){
+    const box=await page.locator(selector).boundingBox();
+    expect(Math.abs(box.x+box.width/2-centre)).toBeLessThanOrEqual(1);
+   }
+   const left=await page.locator('.footer-copyright').boundingBox();
+   const middle=await page.locator('.footer-github').boundingBox();
+   const right=await page.locator('.footer-eof').boundingBox();
+   expect(left.x+left.width).toBeLessThanOrEqual(middle.x);
+   expect(middle.x+middle.width).toBeLessThanOrEqual(right.x);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  };
+  await page.goto('/');await page.evaluate(()=>document.fonts.ready);
+  for(const width of [320,540,768,1280]){
+   await page.setViewportSize({width,height:800});await check();
+  }
+  await page.locator('#motion-toggle').click();await check();
+  await page.setViewportSize({width:320,height:700});await check();
+  await page.goto('/software/chromapact/privacy/');await page.evaluate(()=>document.fonts.ready);await check();
+ });

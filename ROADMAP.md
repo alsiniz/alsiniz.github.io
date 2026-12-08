@@ -17,3 +17,5 @@ M4 partial: Chromapact pre-release product and approved static privacy policy pa
 M4 branding refinement: approved Chromapact Original Image distribution adopted for website icons and sharing metadata; preserve master and supplied derivatives without modification, with desktop/mobile and deployed-asset regression checks.
 
 Chromapact website-only backplate aligned with the other software icons; retain exact original pixel group, artwork scale and approved distribution files.
+
+Footer alignment refinement: shared centreline for revision and GitHub, with responsive geometry regression coverage; no milestone scope change.
