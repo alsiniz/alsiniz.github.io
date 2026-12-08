@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const routes=['/','/software/','/photography/','/photography/35mm/','/film/','/about/'];
+const routes=['/','/software/','/software/chromapact/','/software/chromapact/privacy/','/photography/','/photography/35mm/','/film/','/about/'];
 test('core pages render without horizontal overflow or runtime errors',async({page})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  const failed=[];page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4321/')&&r.status()>=400)failed.push(r.url())});
@@ -46,7 +46,7 @@ test('all five effects and both glyph sets persist; reduced motion and pause wor
 test('keyboard-accessible navigation and WCAG A/AA automated audit',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='chromium','Single representative engine for axe');
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const route of ['/','/software/','/photography/35mm/']){
+ for(const route of ['/','/software/','/photography/35mm/','/software/chromapact/','/software/chromapact/privacy/']){
   await page.goto(route);await page.evaluate(()=>document.fonts.ready);
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
@@ -59,4 +59,26 @@ test('old collection address redirects',async({page})=>{
 test('no-JS gallery remains readable',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});
  try{const page=await context.newPage();await page.goto('http://127.0.0.1:4321/photography/35mm/');await expect(page.locator('h1')).toHaveText('~/photography/35mm/');await expect(page.locator('button[data-photo-open]').first()).toBeDisabled();await expect(page.locator('.exhibit-photo img').first()).toBeVisible()}finally{await context.close()}
+});
+
+test('Chromapact product and privacy navigation works without JavaScript',async({browser},info)=>{
+ const context=await browser.newContext({javaScriptEnabled:false,viewport:info.project.name==='mobile'?{width:320,height:700}:{width:1280,height:800}});
+ try{
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:4321/');
+  await page.getByRole('link',{name:'View Chromapact →'}).click();
+  await expect(page).toHaveURL(/\/software\/chromapact\/$/);
+  await expect(page.getByRole('heading',{name:'Chromapact',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Privacy Policy',exact:true}).click();
+  await expect(page).toHaveURL(/\/software\/chromapact\/privacy\/$/);
+  await expect(page.getByRole('heading',{name:'Chromapact Privacy Policy',exact:true})).toBeVisible();
+  await expect(page.locator('.policy-copy h2')).toHaveCount(6);
+  await expect(page.locator('.policy-copy a[href="mailto:support@alsiniz.com"]')).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://www.alsiniz.com/software/chromapact/privacy/');
+  // No-JS contexts must not await browser-side promises. Check actual layout through Playwright.
+  const bounds=await page.locator('.policy-copy').boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds.x).toBeGreaterThanOrEqual(0);
+  expect(bounds.x+bounds.width).toBeLessThanOrEqual(page.viewportSize().width+1);
+ }finally{await context.close()}
 });

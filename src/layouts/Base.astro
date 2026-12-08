@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-const {title='alsiniz.',description='Independent software, photography and film.'}=Astro.props;
+const {title='alsiniz.',description='Independent software, photography and film.',canonical,publicPage=false}=Astro.props;
 const revision=(process.env.GITHUB_SHA || 'local').slice(0,7);
 const links=[['01','Code','/software/','blue'],['02','Photography','/photography/','green'],['03','Film','/film/','mauve'],['04','About','/about/','orange']];
 ---
@@ -9,7 +9,8 @@ const links=[['01','Code','/software/','blue'],['02','Photography','/photography
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="robots" content="noindex,nofollow"/>
+<meta name="robots" content={publicPage?'index,follow':'noindex,nofollow'}/>
+{canonical&&<link rel="canonical" href={canonical}/>}
 <meta name="description" content={description}/>
 <meta name="theme-color" content="#282828"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
