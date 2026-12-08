@@ -144,6 +144,15 @@ jobs:
               policy=$(curl --fail --silent --show-error --location --max-time 15 https://www.alsiniz.com/software/chromapact/privacy/)
               printf '%s\n' "$policy" | grep -F 'rel="canonical" href="https://www.alsiniz.com/software/chromapact/privacy/"' >/dev/null
               printf '%s\n' "$policy" | grep -F 'Last updated: 7 December 2026' >/dev/null
+              for route in '' software/ software/chromapact/ software/chromapact/privacy/; do
+                curl --fail --silent --show-error --location --max-time 15 "https://alsiniz.com/$route" | grep -F 'src="/images/projects/chromapact-website.svg"' >/dev/null
+              done
+              curl --fail --silent --show-error --location --max-time 15 "https://alsiniz.com/images/projects/chromapact-original-image.svg" -o /tmp/chromapact-logo.svg
+              printf '%s  %s\n' 'da1d1b8a54569fcd2f4a64067f63663358ce63385f0993c6ca29219e250dd36b' /tmp/chromapact-logo.svg | sha256sum -c -
+              curl --fail --silent --show-error --location --max-time 15 "https://www.alsiniz.com/images/projects/chromapact-original-image-256.png" -o /tmp/chromapact-share.png
+              printf '%s  %s\n' '71f81768255a59afd9b8a3609b3bdf99287a3e57dd3ac0b4d8f13c3ebc794a28' /tmp/chromapact-share.png | sha256sum -c -
+              curl --fail --silent --show-error --location --max-time 15 "https://alsiniz.com/images/projects/chromapact-website.svg" -o /tmp/chromapact-website.svg
+              test "$(git hash-object /tmp/chromapact-website.svg)" = '333b4a0f987d0c1f8eee6313418ce61f926f3ba0'
               exit 0
             fi
             sleep 10

@@ -82,3 +82,51 @@ test('Chromapact product and privacy navigation works without JavaScript',async(
   expect(bounds.x+bounds.width).toBeLessThanOrEqual(page.viewportSize().width+1);
  }finally{await context.close()}
 });
+
+ test('approved Chromapact branding loads and stays aligned at desktop and mobile widths',async({page},info)=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const logo='/images/projects/chromapact-website.svg';
+  for(const width of [320,1280]){
+   await page.setViewportSize({width,height:800});
+   for(const route of ['/','/software/','/software/chromapact/','/software/chromapact/privacy/']){
+    await page.goto(route);await page.evaluate(()=>document.fonts.ready);
+    const mark=page.locator('img[src="'+logo+'"]');await expect(mark).toHaveCount(1);
+    await expect.poll(()=>mark.evaluate(img=>img.complete&&img.naturalWidth===64&&img.naturalHeight===64)).toBe(true);
+    const bounds=await mark.boundingBox();expect(bounds).not.toBeNull();expect(Math.abs(bounds.width-(route==='/'||route==='/software/'||width<=620?72:96))).toBeLessThanOrEqual(0.01);expect(Math.abs(bounds.height-bounds.width)).toBeLessThanOrEqual(0.01);
+    if(route==='/'||route==='/software/'){
+     const tile=mark.locator('xpath=ancestor::article');const tileBounds=await tile.boundingBox();expect(Math.abs(bounds.x+bounds.width/2-(tileBounds.x+tileBounds.width/2))).toBeLessThanOrEqual(1);
+     for(const other of await page.locator('.projectmark').all()){const b=await other.boundingBox();expect(Math.abs(b.width-bounds.width)).toBeLessThanOrEqual(0.01);expect(Math.abs(b.height-bounds.height)).toBeLessThanOrEqual(0.01)}
+    }else{
+     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content','https://www.alsiniz.com/images/projects/chromapact-original-image-256.png');
+     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content','https://www.alsiniz.com/images/projects/chromapact-original-image-256.png');
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    if(info.project.name==='chromium')await info.attach('chromapact-'+(route.replace(/[^a-z]+/g,'-')||'home')+'-'+width,{body:await mark.screenshot(),contentType:'image/png'});
+   }
+  }
+  const response=await page.request.get('/images/projects/chromapact-original-image-256.png');expect(response.ok()).toBe(true);expect(response.headers()['content-type']).toContain('image/png');
+ });
+
+ test('footer centres GitHub and revision independently of side labels and motion state',async({page})=>{
+  const check=async()=>{
+   const footer=await page.locator('footer').boundingBox();
+   const centre=footer.x+footer.width/2;
+   for(const selector of ['.footer-github','.build-revision']){
+    const box=await page.locator(selector).boundingBox();
+    expect(Math.abs(box.x+box.width/2-centre)).toBeLessThanOrEqual(1);
+   }
+   const left=await page.locator('.footer-copyright').boundingBox();
+   const middle=await page.locator('.footer-github').boundingBox();
+   const right=await page.locator('.footer-eof').boundingBox();
+   expect(left.x+left.width).toBeLessThanOrEqual(middle.x);
+   expect(middle.x+middle.width).toBeLessThanOrEqual(right.x);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  };
+  await page.goto('/');await page.evaluate(()=>document.fonts.ready);
+  for(const width of [320,540,768,1280]){
+   await page.setViewportSize({width,height:800});await check();
+  }
+  await page.locator('#motion-toggle').click();await check();
+  await page.setViewportSize({width:320,height:700});await check();
+  await page.goto('/software/chromapact/privacy/');await page.evaluate(()=>document.fonts.ready);await check();
+ });
