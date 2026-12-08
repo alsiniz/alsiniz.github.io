@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="18 18 72 72">
+<defs><clipPath id="mask"><rect x="18" y="18" width="72" height="72" rx="14"/></clipPath></defs><g clip-path="url(#mask)"><rect x="0" y="0" width="108" height="108" fill="#282828"/>
+<g shape-rendering="crispEdges"><rect x="30.75" y="30.75" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="35.4" y="30.75" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="40.05" y="30.75" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="44.7" y="30.75" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="49.35" y="30.75" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="54" y="30.75" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="58.65" y="30.75" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="67.95" y="30.75" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="30.75" y="35.4" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="72.6" y="35.4" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="30.75" y="40.05" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="40.05" y="40.05" width="4.65" height="4.65" fill="#b8bb26"/>
+<rect x="44.7" y="40.05" width="4.65" height="4.65" fill="#b8bb26"/>
+<rect x="30.75" y="44.7" width="4.65" height="4.65" fill="#d3869b"/>
+<rect x="40.05" y="44.7" width="4.65" height="4.65" fill="#b8bb26"/>
+<rect x="44.7" y="44.7" width="4.65" height="4.65" fill="#b8bb26"/>
+<rect x="72.6" y="44.7" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="30.75" y="49.35" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="30.75" y="54" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="72.6" y="54" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="30.75" y="58.65" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="44.7" y="58.65" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="49.35" y="58.65" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="54" y="58.65" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="63.3" y="58.65" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="30.75" y="63.3" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="40.05" y="63.3" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="44.7" y="63.3" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="49.35" y="63.3" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="54" y="63.3" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="58.65" y="63.3" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="63.3" y="63.3" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="67.95" y="63.3" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="72.6" y="63.3" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="30.75" y="67.95" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="35.4" y="67.95" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="40.05" y="67.95" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="44.7" y="67.95" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="49.35" y="67.95" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="54" y="67.95" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="58.65" y="67.95" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="63.3" y="67.95" width="4.65" height="4.65" fill="#8ec07c"/>
+<rect x="67.95" y="67.95" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="72.6" y="67.95" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="30.75" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="35.4" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="40.05" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="44.7" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="49.35" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="54" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="58.65" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="63.3" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="67.95" y="72.6" width="4.65" height="4.65" fill="#83a598"/>
+<rect x="72.6" y="72.6" width="4.65" height="4.65" fill="#83a598"/></g></g>
+</svg>

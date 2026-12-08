@@ -1,10 +1,12 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import {chromapactBrand} from '../../../../data/projects';
 import {Content as Policy} from '../../../../data/chromapact-privacy.md';
 ---
-<Base title="Chromapact Privacy Policy" description="Privacy Policy for Chromapact, an offline-first Android image editor by Nizar Al Sibai. Last updated 7 December 2026." canonical="https://www.alsiniz.com/software/chromapact/privacy/" publicPage={true}>
+<Base title="Chromapact Privacy Policy" description="Privacy Policy for Chromapact, an offline-first Android image editor by Nizar Al Sibai. Last updated 7 December 2026." canonical="https://www.alsiniz.com/software/chromapact/privacy/" publicPage={true} socialImage={chromapactBrand.socialImage}>
   <div class="product-page">
     <a class="product-back" href="/software/chromapact/">← Chromapact</a>
+    <div class="product-header"><img src={chromapactBrand.logo} alt="" width="96" height="96" decoding="async"/></div>
     <article class="policy-copy"><Policy/></article>
   </div>
 </Base>

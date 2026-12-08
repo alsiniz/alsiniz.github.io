@@ -1,9 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import {projects} from '../../../data/projects';
+import {projects,chromapactBrand} from '../../../data/projects';
 const project=projects.find(p=>p.name==='Chromapact')!;
 ---
-<Base title="Chromapact" description="Offline-first Android image editor for strict colour palette matching, dithering and pixel-exact exports. In development." canonical="https://www.alsiniz.com/software/chromapact/" publicPage={true}>
+<Base title="Chromapact" description="Offline-first Android image editor for strict colour palette matching, dithering and pixel-exact exports. In development." canonical="https://www.alsiniz.com/software/chromapact/" publicPage={true} socialImage={chromapactBrand.socialImage}>
 <article class="product-page">
   <a class="product-back" href="/software/">← All software</a>
   <p class="prompt"><span>~ $</span> cd software/chromapact/</p>
