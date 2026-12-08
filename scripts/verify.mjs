@@ -214,3 +214,38 @@ assert.equal(plain(body),expected,'Rendered policy differs from approved wording
 assert.equal([...body.matchAll(/<h2\b/g)].length,6);
 for(const url of ['https://policies.google.com/privacy','https://www.alsiniz.com/software/chromapact/privacy/','mailto:support@alsiniz.com'])assert.ok(body.includes('href="'+url+'"'),'Missing policy link '+url);
 console.log('Chromapact pages, exact policy wording, canonical URLs, links and sitemap verified.');
+
+const readmeSources=JSON.parse(await readFile('src/data/readme-sources.json','utf8'));
+const documents=JSON.parse(await readFile('src/data/software-readmes.generated.json','utf8'));
+const lysnav=await readFile('dist/software/lysnav/index.html','utf8');
+for(const [html,route,label] of [[lysnav,'/software/lysnav/','Lysnav'],...await Promise.all(readmeSources.map(async s=>[await readFile('dist'+s.route+'index.html','utf8'),s.route,s.title]))]){
+ assert.ok(html.includes('rel="canonical" href="https://www.alsiniz.com'+route+'"'));
+ assert.ok(html.includes('name="robots" content="index,follow"'));
+ assert.ok(sitemap.includes('<loc>https://www.alsiniz.com'+route+'</loc>'));
+ assert.ok(html.includes('class="product-header"'));
+ assert.ok(html.includes('id="product-title"'));
+ assert.ok(html.includes(label));
+}
+for(const s of readmeSources){
+ const doc=documents[s.id];
+ const html=await readFile('dist'+s.route+'index.html','utf8');
+ assert.ok(doc.html.length>200&&/^[a-f0-9]{40}$/.test(doc.revision));
+ assert.ok(html.includes(doc.html));
+ assert.ok(doc.sourceURL.startsWith('https://github.com/'+s.repo+'/blob/'+doc.revision+'/'));
+ assert.doesNotMatch(doc.html,/<(?:script|iframe|object|embed|form|svg|style|video|audio)\b|\son\w+\s*=|\sstyle\s*=/i);
+ for(const m of doc.html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)){
+  assert.match(m[1],/^\/media\/software\/[a-z-]+-[a-f0-9]{20}\.webp$/);
+  assert.ok((await stat('dist'+m[1])).size>0);
+ }
+ if(s.product==='Lysnav'){assert.match(doc.html,/<img /);assert.ok(html.includes('aria-label="Lysnav editions"'))}
+ assert.match(doc.html,/<pre>/);
+ for(const link of doc.html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+link[1]+'"'),'Missing anchor '+link[1]);
+}
+for(const html of [home,software]){
+ assert.match(html,/href="\/software\/lysnav\/"[^>]*>View Lysnav/);
+ assert.match(html,/href="\/software\/input-etch\/"[^>]*>View Input Etch/);
+}
+assert.ok(lysnav.includes('href="/software/lysnav/plasma/"')&&lysnav.includes('href="/software/lysnav/windows/"'));
+assert.ok(product.includes('id="product-title"'));
+assert.doesNotMatch(product,/readme-copy|github\.com\/alsiniz\/chromapact/i);
+console.log('Software product routes, README snapshots, local media, source revisions, anchors, shared layout and privacy boundary verified.');

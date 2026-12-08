@@ -1,17 +1,9 @@
 ---
-import Base from '../../../layouts/Base.astro';
+import ProductPage from '../../../components/ProductPage.astro';
 import {projects,chromapactBrand} from '../../../data/projects';
 const project=projects.find(p=>p.name==='Chromapact')!;
 ---
-<Base title="Chromapact" description="Offline-first Android image editor for strict colour palette matching, dithering and pixel-exact exports. In development." canonical="https://www.alsiniz.com/software/chromapact/" publicPage={true} socialImage={chromapactBrand.socialImage}>
-<article class="product-page">
-  <a class="product-back" href="/software/">← All software</a>
-  <p class="prompt"><span>~ $</span> cd software/chromapact/</p>
-  <header class="product-header">
-    <img src={project.logo} alt="" width="96" height="96" decoding="async"/>
-    <div><h1 class="blue">Chromapact</h1><p class="meta">Android / In development</p></div>
-  </header>
-  <p class="product-lead">An offline-first image editor for Android, built around precise colour palettes and pixel-exact results.</p>
+<ProductPage title="Chromapact" platform="Android / In development" logo={project.logo} description="Offline-first Android image editor for strict colour palette matching, dithering and pixel-exact exports. In development." route="/software/chromapact/" socialImage={chromapactBrand.socialImage} lead="An offline-first image editor for Android, built around precise colour palettes and pixel-exact results.">
   <p>Chromapact is currently in development and has not yet been published on Google Play.</p>
   <div class="product-links">
     <a class="button blue" href="/software/chromapact/privacy/">Privacy Policy</a>
@@ -32,5 +24,4 @@ const project=projects.find(p=>p.name==='Chromapact')!;
     <p><span class="product-price">$6.99 USD</span> / one-time lifetime unlock (US base price).</p>
     <p>No subscriptions, advertisements or mandatory Chromapact accounts. Purchases, verification and restoration are handled through Google Play. No developer-operated licensing servers.</p>
   </section>
-</article>
-</Base>
+</ProductPage>

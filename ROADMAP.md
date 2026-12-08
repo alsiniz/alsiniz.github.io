@@ -19,3 +19,5 @@ M4 branding refinement: approved Chromapact Original Image distribution adopted 
 Chromapact website-only backplate aligned with the other software icons; retain exact original pixel group, artwork scale and approved distribution files.
 
 Footer alignment refinement: shared centreline for revision and GitHub, with responsive geometry regression coverage; no milestone scope change.
+
+M4: dedicated Lysnav landing/Plasma/Windows and Input Etch pages share the Chromapact product shell; daily build-time public README synchronisation with pinned source revisions and existing quality gates. No private Chromapact sync. Future Android edition and real Chromapact media remain pending.

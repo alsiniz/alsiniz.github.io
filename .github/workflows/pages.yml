@@ -5,6 +5,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
 permissions:
   contents: read
 concurrency:
@@ -41,6 +43,7 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run test:cache
+      - run: npm run test:readmes
       - name: Verify no redundant photo encoding
         run: PHOTO_CACHE_REQUIRE_WARM=1 node scripts/photography.mjs
       - name: Production dependency audit
@@ -138,7 +141,7 @@ jobs:
           set -eu
           for attempt in $(seq 1 12); do
             if curl --fail --silent --show-error --location --max-time 15 https://alsiniz.com/ | grep -F "rev: ${EXPECTED:0:7}"; then
-              for route in software/ software/chromapact/ software/chromapact/privacy/ sitemap.xml photography/ photography/35mm/ film/ about/; do
+              for route in software/ software/lysnav/ software/lysnav/plasma/ software/lysnav/windows/ software/input-etch/ software/chromapact/ software/chromapact/privacy/ sitemap.xml photography/ photography/35mm/ film/ about/; do
                 curl --fail --silent --show-error --location --max-time 15 -o /dev/null "https://alsiniz.com/$route"
               done
               policy=$(curl --fail --silent --show-error --location --max-time 15 https://www.alsiniz.com/software/chromapact/privacy/)

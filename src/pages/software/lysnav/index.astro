@@ -1,0 +1,21 @@
+---
+import ProductPage from '../../../components/ProductPage.astro';
+import {projects} from '../../../data/projects';
+import sources from '../../../data/readme-sources.json';
+const project=projects.find(p=>p.name==='Lysnav')!;
+const editions=sources.filter(s=>s.product==='Lysnav');
+---
+<ProductPage title="Lysnav" platform="KDE Plasma / Windows" logo={project.logo} description="Control your IKEA DIRIGERA smart home hub directly from your desktop." route="/software/lysnav/" lead="Control your IKEA DIRIGERA smart home hub directly from your desktop. Local, private and independent of cloud services for day-to-day control.">
+ <section class="product-section">
+  <h2>Select your platform</h2>
+  <div class="edition-grid">
+   {editions.map(s=><article class="edition-card">
+    <h3><a href={s.route}>{s.label} ↗</a></h3>
+    <p class="meta">{s.platform}</p>
+    <p>{s.description}</p>
+    <div class="edition-links"><a class="button blue" href={s.route}>Documentation</a><a href={'https://github.com/'+s.repo+'/releases'}>Releases ↗</a><a href={'https://github.com/'+s.repo}>Source ↗</a></div>
+   </article>)}
+  </div>
+ </section>
+ <p class="meta">Lysnav is an independent third-party application and is not affiliated with, endorsed by, or sponsored by IKEA.</p>
+</ProductPage>

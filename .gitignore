@@ -163,3 +163,7 @@ vite.config.ts.timestamp-*
 /playwright-report/
 /test-results/
 /.lighthouseci/
+
+# Build-time public README documentation and media
+/src/data/software-readmes.generated.json
+/public/media/software/

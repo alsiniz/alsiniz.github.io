@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props {
+ title:string; platform:string; logo:string; description:string; route:string;
+ back?:{href:string;label:string}; socialImage?:string; lead?:string;
+}
+const {title,platform,logo,description,route,back={href:'/software/',label:'All software'},socialImage,lead=description}=Astro.props;
+---
+<Base title={title} description={description} canonical={'https://www.alsiniz.com'+route} publicPage={true} socialImage={socialImage}>
+ <article class="product-page">
+  <a class="product-back" href={back.href}>← {back.label}</a>
+  <p class="prompt"><span>~ $</span> cd {route.slice(1)}</p>
+  <header class="product-header">
+   <img src={logo} alt="" width="96" height="96" decoding="async"/>
+   <div><h1 id="product-title" class="blue">{title}</h1><p class="meta">{platform}</p></div>
+  </header>
+  <p class="product-lead">{lead}</p>
+  <slot/>
+ </article>
+</Base>

@@ -7,19 +7,22 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node scripts/fonts.mjs && node scripts/photography.mjs && astro dev",
-    "build": "node scripts/fonts.mjs && node scripts/photography.mjs && astro build",
+    "dev": "node scripts/fonts.mjs && node scripts/photography.mjs && node scripts/sync-readmes.mjs && astro dev",
+    "build": "node scripts/fonts.mjs && node scripts/photography.mjs && node scripts/sync-readmes.mjs && astro build",
     "preview": "astro preview",
     "test": "node scripts/verify.mjs",
     "check": "astro check",
     "test:cache": "node --test tests/photo-cache.test.mjs",
     "test:browser": "playwright test",
-    "test:performance": "lhci autorun"
+    "test:performance": "lhci autorun",
+    "test:readmes": "node --test tests/readmes.test.mjs"
   },
   "dependencies": {
     "astro": "7.4.14",
     "hack-font": "3.3.0",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "satteri": "0.11.7",
+    "github-slugger": "2.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

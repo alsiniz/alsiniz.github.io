@@ -1,0 +1,32 @@
+[
+  {
+    "id": "plasma",
+    "product": "Lysnav",
+    "title": "Lysnav for KDE Plasma",
+    "label": "KDE Plasma",
+    "platform": "Linux / KDE Plasma",
+    "repo": "alsiniz/lysnav-plasma",
+    "route": "/software/lysnav/plasma/",
+    "description": "Control your IKEA DIRIGERA smart home hub directly from KDE Plasma."
+  },
+  {
+    "id": "windows",
+    "product": "Lysnav",
+    "title": "Lysnav for Windows",
+    "label": "Windows",
+    "platform": "Windows 11 / x64",
+    "repo": "alsiniz/lysnav-windows",
+    "route": "/software/lysnav/windows/",
+    "description": "Control your IKEA DIRIGERA smart home hub from the Windows system tray."
+  },
+  {
+    "id": "input-etch",
+    "product": "Input Etch",
+    "title": "Input Etch",
+    "label": "Linux / OBS",
+    "platform": "Linux / OBS",
+    "repo": "alsiniz/Input-Etch",
+    "route": "/software/input-etch/",
+    "description": "A lightweight, vector-based keyboard and mouse input visualizer for Linux, built with Rust and Qt."
+  }
+]

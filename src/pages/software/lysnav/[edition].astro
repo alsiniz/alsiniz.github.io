@@ -1,0 +1,7 @@
+---
+import ReadmeProduct from '../../../components/ReadmeProduct.astro';
+import sources from '../../../data/readme-sources.json';
+export function getStaticPaths(){return sources.filter(s=>s.product==='Lysnav').map(source=>({params:{edition:source.id},props:{source}}))}
+const {source}=Astro.props;
+---
+<ReadmeProduct source={source}/>

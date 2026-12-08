@@ -1,0 +1,22 @@
+---
+import ProductPage from './ProductPage.astro';
+import {projects} from '../data/projects';
+import sources from '../data/readme-sources.json';
+import documents from '../data/software-readmes.generated.json';
+type Source=typeof sources[number];
+interface Props {source:Source}
+const {source}=Astro.props;
+const project=projects.find(p=>p.name===source.product)!;
+const doc=documents[source.id as keyof typeof documents];
+const repo='https://github.com/'+source.repo;
+const editions=sources.filter(s=>s.product==='Lysnav');
+---
+<ProductPage title={source.title} platform={source.platform} logo={project.logo} description={source.description} route={source.route} back={source.product==='Lysnav'?{href:'/software/lysnav/',label:'Lysnav editions'}:undefined}>
+ {source.product==='Lysnav'&&<nav class="edition-switch" aria-label="Lysnav editions">{editions.map(s=><a href={s.route} aria-current={s.id===source.id?'page':undefined}>{s.label}</a>)}</nav>}
+ <div class="product-links">
+  <a class="button blue" href={repo+'/releases'}>Releases ↗</a>
+  <a href={repo}>Source ↗</a>
+ </div>
+ <div class="readme-copy" set:html={doc.html}/>
+ <p class="readme-source meta">Documentation from <a href={doc.sourceURL}>{source.repo}/README.md</a> · rev: {doc.revision.slice(0,7)}. Updated automatically from the public repository.</p>
+</ProductPage>
