@@ -85,13 +85,13 @@ test('Chromapact product and privacy navigation works without JavaScript',async(
 
  test('approved Chromapact branding loads and stays aligned at desktop and mobile widths',async({page},info)=>{
   await page.emulateMedia({reducedMotion:'reduce'});
-  const logo='/images/projects/chromapact-original-image.svg';
+  const logo='/images/projects/chromapact-website.svg';
   for(const width of [320,1280]){
    await page.setViewportSize({width,height:800});
    for(const route of ['/','/software/','/software/chromapact/','/software/chromapact/privacy/']){
     await page.goto(route);await page.evaluate(()=>document.fonts.ready);
     const mark=page.locator('img[src="'+logo+'"]');await expect(mark).toHaveCount(1);
-    await expect.poll(()=>mark.evaluate(img=>img.complete&&img.naturalWidth===512&&img.naturalHeight===512)).toBe(true);
+    await expect.poll(()=>mark.evaluate(img=>img.complete&&img.naturalWidth===64&&img.naturalHeight===64)).toBe(true);
     const bounds=await mark.boundingBox();expect(bounds).not.toBeNull();expect(Math.abs(bounds.width-(route==='/'||route==='/software/'||width<=620?72:96))).toBeLessThanOrEqual(0.01);expect(Math.abs(bounds.height-bounds.width)).toBeLessThanOrEqual(0.01);
     if(route==='/'||route==='/software/'){
      const tile=mark.locator('xpath=ancestor::article');const tileBounds=await tile.boundingBox();expect(Math.abs(bounds.x+bounds.width/2-(tileBounds.x+tileBounds.width/2))).toBeLessThanOrEqual(1);

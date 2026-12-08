@@ -15,3 +15,5 @@ CI quality-gate work: lockfile, type checks, browser engines, accessibility, per
 M4 partial: Chromapact pre-release product and approved static privacy policy pages, with shared listing links and indexable-page sitemap. Screenshots, demonstrations and verified store link remain pending owner-provided assets and publication. Other software showcases remain pending.
 
 M4 branding refinement: approved Chromapact Original Image distribution adopted for website icons and sharing metadata; preserve master and supplied derivatives without modification, with desktop/mobile and deployed-asset regression checks.
+
+Chromapact website-only backplate aligned with the other software icons; retain exact original pixel group, artwork scale and approved distribution files.
