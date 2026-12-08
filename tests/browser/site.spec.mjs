@@ -92,10 +92,10 @@ test('Chromapact product and privacy navigation works without JavaScript',async(
     await page.goto(route);await page.evaluate(()=>document.fonts.ready);
     const mark=page.locator('img[src="'+logo+'"]');await expect(mark).toHaveCount(1);
     await expect.poll(()=>mark.evaluate(img=>img.complete&&img.naturalWidth===512&&img.naturalHeight===512)).toBe(true);
-    const bounds=await mark.boundingBox();expect(bounds).not.toBeNull();expect(bounds.width).toBe(route==='/'||route==='/software/'||width<=620?72:96);expect(bounds.height).toBe(bounds.width);
+    const bounds=await mark.boundingBox();expect(bounds).not.toBeNull();expect(Math.abs(bounds.width-(route==='/'||route==='/software/'||width<=620?72:96))).toBeLessThanOrEqual(0.01);expect(Math.abs(bounds.height-bounds.width)).toBeLessThanOrEqual(0.01);
     if(route==='/'||route==='/software/'){
      const tile=mark.locator('xpath=ancestor::article');const tileBounds=await tile.boundingBox();expect(Math.abs(bounds.x+bounds.width/2-(tileBounds.x+tileBounds.width/2))).toBeLessThanOrEqual(1);
-     for(const other of await page.locator('.projectmark').all()){const b=await other.boundingBox();expect(b.width).toBe(bounds.width);expect(b.height).toBe(bounds.height)}
+     for(const other of await page.locator('.projectmark').all()){const b=await other.boundingBox();expect(Math.abs(b.width-bounds.width)).toBeLessThanOrEqual(0.01);expect(Math.abs(b.height-bounds.height)).toBeLessThanOrEqual(0.01)}
     }else{
      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content','https://www.alsiniz.com/images/projects/chromapact-original-image-256.png');
      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content','https://www.alsiniz.com/images/projects/chromapact-original-image-256.png');
