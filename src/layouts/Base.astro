@@ -26,7 +26,7 @@ const links=[['01','Code','/software/','blue'],['02','Photography','/photography
 <nav aria-label="Main navigation">{links.map(([n,label,url,c])=><a class={c} href={url} aria-current={(Astro.url.pathname===url||Astro.url.pathname.startsWith(url))?'page':undefined}><span>{n}/</span>{label}</a>)}</nav>
 </header>
 <main id="content" class="shell"><slot/></main>
-<footer class="shell footer"><div class="footerline footer-build"><span class="orange build-label">● DEVELOPMENT BUILD</span><span class="build-revision">rev: {revision}</span><button id="motion-toggle" type="button" hidden aria-pressed="false">Pause motion</button></div><div class="footerline"><span>© {new Date().getFullYear()} alsiniz.</span><a href="https://github.com/alsiniz">GitHub ↗</a><span>EOF_</span></div></footer>
+<footer class="shell footer"><div class="footerline footer-build"><span class="orange build-label">● DEVELOPMENT BUILD</span><span class="build-revision">rev: {revision}</span><button id="motion-toggle" type="button" hidden aria-pressed="false">Pause motion</button></div><div class="footerline footer-meta"><span class="footer-copyright">© {new Date().getFullYear()} alsiniz.</span><a class="footer-github" href="https://github.com/alsiniz">GitHub ↗</a><span class="footer-eof">EOF_</span></div></footer>
 <script>
 import { initMotion } from '../scripts/ascii';
 initMotion();
