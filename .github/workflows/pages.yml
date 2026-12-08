@@ -141,6 +141,9 @@ jobs:
               for route in software/ software/chromapact/ software/chromapact/privacy/ sitemap.xml photography/ photography/35mm/ film/ about/; do
                 curl --fail --silent --show-error --location --max-time 15 -o /dev/null "https://alsiniz.com/$route"
               done
+              policy=$(curl --fail --silent --show-error --location --max-time 15 https://www.alsiniz.com/software/chromapact/privacy/)
+              printf '%s\n' "$policy" | grep -F 'rel="canonical" href="https://www.alsiniz.com/software/chromapact/privacy/"' >/dev/null
+              printf '%s\n' "$policy" | grep -F 'Last updated: 7 December 2026' >/dev/null
               exit 0
             fi
             sleep 10

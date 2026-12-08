@@ -75,7 +75,10 @@ test('Chromapact product and privacy navigation works without JavaScript',async(
   await expect(page.locator('.policy-copy h2')).toHaveCount(6);
   await expect(page.locator('.policy-copy a[href="mailto:support@alsiniz.com"]')).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://www.alsiniz.com/software/chromapact/privacy/');
-  await page.evaluate(()=>document.fonts.ready);
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  // No-JS contexts must not await browser-side promises. Check actual layout through Playwright.
+  const bounds=await page.locator('.policy-copy').boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds.x).toBeGreaterThanOrEqual(0);
+  expect(bounds.x+bounds.width).toBeLessThanOrEqual(page.viewportSize().width+1);
  }finally{await context.close()}
 });
