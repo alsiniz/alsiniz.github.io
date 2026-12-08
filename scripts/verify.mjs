@@ -24,7 +24,7 @@ assert.match(home,/<span class="ink green">Seeing things/);
 const software=await readFile('dist/software/index.html','utf8');
 assert.doesNotMatch(software,/class="panelbar"/);
 for(const name of ['lysnav','inputetch','chromapact']){
- const path=name==='chromapact'?'/images/projects/chromapact-original-image.svg':'/images/projects/'+name+'.svg';
+ const path=name==='chromapact'?'/images/projects/chromapact-website.svg':'/images/projects/'+name+'.svg';
  const svg=await readFile('dist'+path,'utf8');
  assert.match(svg,/^<svg\b/);
  for(const html of [home,software]){
@@ -49,12 +49,12 @@ async function scan(dir){for(const ent of await readdir(dir,{withFileTypes:true}
 await scan('dist');
 console.log('Static routes, font headers, license, CNAME, software order and gradient policy verified.');
 
-// Keep the existing Lysnav/Input Etch branding; Chromapact must match supplied files byte for byte.
-for(const name of ['lysnav','inputetch']){
+// Keep identical website backplate geometry for all three app icons; preserve approved source files.
+for(const name of ['lysnav','inputetch','chromapact-website']){
  const svg=await readFile('dist/images/projects/'+name+'.svg','utf8');
  assert.match(svg,/viewBox="0 0 64 64"/);
  assert.match(svg,/<rect x="1" y="1" width="62" height="62" rx="15"/);
- const fill=name==='lysnav'?'#282828':'#b16286';
+ const fill=name==='inputetch'?'#b16286':'#282828';
  assert.ok(svg.includes('<rect x="1" y="1" width="62" height="62" rx="15" fill="'+fill+'" stroke="#ebdbb2" stroke-width="1" vector-effect="non-scaling-stroke"/>'));
 }
 const originalAssets=[
@@ -63,6 +63,12 @@ const originalAssets=[
  ['dist/images/projects/chromapact-original-image-256.png','71f81768255a59afd9b8a3609b3bdf99287a3e57dd3ac0b4d8f13c3ebc794a28']
 ];
 for(const [path,expected] of originalAssets)assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'),expected,'Approved asset bytes changed: '+path);
+const originalPreview=await readFile('dist/images/projects/chromapact-original-image.svg','utf8');
+const websitePreview=await readFile('dist/images/projects/chromapact-website.svg','utf8');
+const pixelGroup=svg=>svg.match(/<g shape-rendering="crispEdges">[\s\S]*?<\/g>/)?.[0];
+assert.ok(pixelGroup(originalPreview));
+assert.equal(pixelGroup(websitePreview),pixelGroup(originalPreview),'Approved pixel geometry or colours changed');
+assert.ok(websitePreview.includes('<svg x="0" y="0" width="64" height="64" viewBox="18 18 72 72">'),'Original artwork scale and centring must be preserved');
 await assert.rejects(stat('dist/images/projects/chromapact.svg'),{code:'ENOENT'});
 async function rejectOldBrand(dir){
  for(const entry of await readdir(dir,{withFileTypes:true})){
@@ -188,7 +194,7 @@ for(const [html,route] of [[product,'/software/chromapact/'],[privacy,'/software
 }
 for(const html of [home,software])assert.match(html,/href="\/software\/chromapact\/"[^>]*>View Chromapact/);
 for(const html of [product,privacy]){
- assert.ok(html.includes('src="/images/projects/chromapact-original-image.svg"'));
+ assert.ok(html.includes('src="/images/projects/chromapact-website.svg"'));
  assert.ok(html.includes('property="og:image" content="https://www.alsiniz.com/images/projects/chromapact-original-image-256.png"'));
  assert.ok(html.includes('name="twitter:image" content="https://www.alsiniz.com/images/projects/chromapact-original-image-256.png"'));
 }
