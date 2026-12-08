@@ -82,3 +82,27 @@ test('Chromapact product and privacy navigation works without JavaScript',async(
   expect(bounds.x+bounds.width).toBeLessThanOrEqual(page.viewportSize().width+1);
  }finally{await context.close()}
 });
+
+ test('approved Chromapact branding loads and stays aligned at desktop and mobile widths',async({page},info)=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const logo='/images/projects/chromapact-original-image.svg';
+  for(const width of [320,1280]){
+   await page.setViewportSize({width,height:800});
+   for(const route of ['/','/software/','/software/chromapact/','/software/chromapact/privacy/']){
+    await page.goto(route);await page.evaluate(()=>document.fonts.ready);
+    const mark=page.locator('img[src="'+logo+'"]');await expect(mark).toHaveCount(1);
+    await expect.poll(()=>mark.evaluate(img=>img.complete&&img.naturalWidth===512&&img.naturalHeight===512)).toBe(true);
+    const bounds=await mark.boundingBox();expect(bounds).not.toBeNull();expect(bounds.width).toBe(route==='/'||route==='/software/'||width<=620?72:96);expect(bounds.height).toBe(bounds.width);
+    if(route==='/'||route==='/software/'){
+     const tile=mark.locator('xpath=ancestor::article');const tileBounds=await tile.boundingBox();expect(Math.abs(bounds.x+bounds.width/2-(tileBounds.x+tileBounds.width/2))).toBeLessThanOrEqual(1);
+     for(const other of await page.locator('.projectmark').all()){const b=await other.boundingBox();expect(b.width).toBe(bounds.width);expect(b.height).toBe(bounds.height)}
+    }else{
+     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content','https://www.alsiniz.com/images/projects/chromapact-original-image-256.png');
+     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content','https://www.alsiniz.com/images/projects/chromapact-original-image-256.png');
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    if(info.project.name==='chromium')await info.attach('chromapact-'+(route.replace(/[^a-z]+/g,'-')||'home')+'-'+width,{body:await mark.screenshot(),contentType:'image/png'});
+   }
+  }
+  const response=await page.request.get('/images/projects/chromapact-original-image-256.png');expect(response.ok()).toBe(true);expect(response.headers()['content-type']).toContain('image/png');
+ });
