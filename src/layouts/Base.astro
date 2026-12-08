@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-const {title='alsiniz.',description='Independent software, photography and film.',canonical,publicPage=false}=Astro.props;
+const {title='alsiniz.',description='Independent software, photography and film.',canonical,publicPage=false,socialImage}=Astro.props;
 const revision=(process.env.GITHUB_SHA || 'local').slice(0,7);
 const links=[['01','Code','/software/','blue'],['02','Photography','/photography/','green'],['03','Film','/film/','mauve'],['04','About','/about/','orange']];
 ---
@@ -12,6 +12,7 @@ const links=[['01','Code','/software/','blue'],['02','Photography','/photography
 <meta name="robots" content={publicPage?'index,follow':'noindex,nofollow'}/>
 {canonical&&<link rel="canonical" href={canonical}/>}
 <meta name="description" content={description}/>
+{socialImage&&<><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:url" content={canonical}/><meta property="og:image" content={socialImage}/><meta property="og:image:type" content="image/png"/><meta property="og:image:width" content="256"/><meta property="og:image:height" content="256"/><meta property="og:image:alt" content="Chromapact Original Image logo"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={socialImage}/><meta name="twitter:image:alt" content="Chromapact Original Image logo"/></>}
 <meta name="theme-color" content="#282828"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="preload" href="/fonts/hack-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
