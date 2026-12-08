@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const routes=['/','/software/','/software/chromapact/','/software/chromapact/privacy/','/photography/','/photography/35mm/','/film/','/about/'];
+const routes=['/','/software/','/software/lysnav/','/software/lysnav/plasma/','/software/lysnav/windows/','/software/input-etch/','/software/chromapact/','/software/chromapact/privacy/','/photography/','/photography/35mm/','/film/','/about/'];
 test('core pages render without horizontal overflow or runtime errors',async({page})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  const failed=[];page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4321/')&&r.status()>=400)failed.push(r.url())});
@@ -46,7 +46,7 @@ test('all five effects and both glyph sets persist; reduced motion and pause wor
 test('keyboard-accessible navigation and WCAG A/AA automated audit',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='chromium','Single representative engine for axe');
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const route of ['/','/software/','/photography/35mm/','/software/chromapact/','/software/chromapact/privacy/']){
+ for(const route of ['/','/software/','/photography/35mm/','/software/chromapact/','/software/chromapact/privacy/','/software/lysnav/','/software/lysnav/plasma/','/software/lysnav/windows/','/software/input-etch/']){
   await page.goto(route);await page.evaluate(()=>document.fonts.ready);
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
@@ -130,3 +130,40 @@ test('Chromapact product and privacy navigation works without JavaScript',async(
   await page.setViewportSize({width:320,height:700});await check();
   await page.goto('/software/chromapact/privacy/');await page.evaluate(()=>document.fonts.ready);await check();
  });
+
+test('software edition navigation and README content work without JavaScript',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:800}});
+ try{
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:4321/');
+  await page.getByRole('link',{name:'View Lysnav →'}).click();
+  await expect(page.getByRole('heading',{name:'Lysnav',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Documentation',exact:true}).first().click();
+  await expect(page.getByRole('heading',{name:'Lysnav for KDE Plasma',exact:true})).toBeVisible();
+  await expect(page.locator('.readme-copy')).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Requirements',exact:true})).toBeVisible();
+  await expect(page.locator('.edition-switch a[aria-current="page"]')).toHaveText('KDE Plasma');
+  await page.locator('.edition-switch').getByRole('link',{name:'Windows'}).click();
+  await expect(page.getByRole('heading',{name:'Lysnav for Windows',exact:true})).toBeVisible();
+  await expect(page.locator('.edition-switch a[aria-current="page"]')).toHaveText('Windows');
+  await expect(page.locator('.readme-copy')).toBeVisible();
+  await page.goto('http://127.0.0.1:4321/software/');
+  await page.getByRole('link',{name:'View Input Etch →'}).click();
+  await expect(page.getByRole('heading',{name:'Input Etch',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Try Input Etch',exact:true})).toBeVisible();
+  await expect(page.locator('.readme-source')).toContainText('alsiniz/Input-Etch/README.md');
+  const bounds=await page.locator('.readme-copy').boundingBox();expect(bounds.x+bounds.width).toBeLessThanOrEqual(321);
+ }finally{await context.close()}
+});
+test('README screenshots and layout fit on desktop and narrow mobile',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const width of [320,1280]){
+  await page.setViewportSize({width,height:800});
+  for(const route of ['/software/lysnav/','/software/lysnav/plasma/','/software/lysnav/windows/','/software/input-etch/','/software/chromapact/']){
+   await page.goto(route);await page.evaluate(()=>document.fonts.ready);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+   const image=page.locator('.readme-copy img').first();
+   if(await image.count()){await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true)}
+  }
+ }
+});

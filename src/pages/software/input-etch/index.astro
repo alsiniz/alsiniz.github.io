@@ -1,0 +1,6 @@
+---
+import ReadmeProduct from '../../../components/ReadmeProduct.astro';
+import sources from '../../../data/readme-sources.json';
+const source=sources.find(s=>s.id==='input-etch')!;
+---
+<ReadmeProduct source={source}/>

@@ -46,3 +46,33 @@
 .footer-copyright{justify-self:start;min-width:0;overflow-wrap:anywhere}
 .footer-github{justify-self:center;white-space:nowrap}
 .footer-eof{justify-self:end;text-align:right}
+
+/* Shared software documentation, using the existing product shell. */
+.edition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.edition-card{border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.edition-card h3{color:var(--blue);font-size:1.15rem}.edition-card p:not(.meta){font-size:.9rem}
+.edition-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;font-size:.82rem}
+.edition-links a:not(.button){color:var(--blue)}
+.edition-switch{border-block:1px solid var(--border);padding:10px 0;margin:24px 0;gap:10px}
+.edition-switch a{padding:8px 14px;border:1px solid var(--line);color:var(--blue)}
+.edition-switch a[aria-current=page]{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
+.readme-copy{min-width:0;line-height:1.75;border-top:1px solid var(--border);padding-top:24px}
+.readme-copy h2{font-size:clamp(1.15rem,2.5vw,1.5rem);color:var(--blue);border-top:1px solid var(--border);padding-top:24px;margin:30px 0 14px}
+.readme-copy h3,.readme-copy h4,.readme-copy h5,.readme-copy h6{color:var(--green);font-size:1rem;margin:24px 0 12px}
+.readme-copy p,.readme-copy ul,.readme-copy ol,.readme-copy blockquote,.readme-copy .readme-code,.readme-copy .readme-table{margin:0 0 16px}
+.readme-copy ul,.readme-copy ol{padding-left:1.6em}.readme-copy li+li{margin-top:8px}
+.readme-copy a,.readme-source a{color:var(--blue)}
+.readme-copy img{display:block;max-width:100%;height:auto;margin:18px auto;border:1px solid var(--border)}
+.readme-copy sub{display:inline-block;color:var(--muted);font-size:.8rem;vertical-align:baseline}
+.readme-copy blockquote{border-left:3px solid var(--blue);padding:12px 16px;background:var(--hard)}
+.readme-copy blockquote>:last-child{margin-bottom:0}
+.readme-copy code{font-family:inherit;background:var(--hard);font-size:.88em;padding:.1em .2em}
+.readme-code,.readme-table{max-width:100%;overflow-x:auto;outline-offset:3px}
+.readme-code:focus-visible,.readme-table:focus-visible{outline:2px solid var(--yellow)}
+.readme-copy pre{margin:0;padding:16px;background:var(--hard);border:1px solid var(--border);white-space:pre;overflow-wrap:normal;font:inherit;font-size:.82rem}
+.readme-copy pre code{padding:0;font-size:inherit}
+.readme-copy table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:30ch}
+.readme-copy th,.readme-copy td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.readme-copy th{background:var(--surface);color:var(--fg)}
+.readme-source{border-top:1px solid var(--border);margin-top:32px;padding-top:16px}
+@media(max-width:620px){.edition-grid{grid-template-columns:1fr}.readme-copy th,.readme-copy td{padding:8px}}
